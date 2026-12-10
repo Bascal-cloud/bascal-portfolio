@@ -114,7 +114,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
     <button class="feat" data-open="0" aria-label="이 연 자세히 보기">
       <span class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#111" stroke="#3a3531"/><text font-size="10.5" letter-spacing="3.2" fill="#fbfaf8" font-family="Gowun Dodum"><textPath href="#cp">DARK FANTASY · REGRET · OBSESSION · </textPath></text></svg></span>
       <div class="ph" data-img="0"></div>
-      <div class="cap"><b>이 연</b><span>FEATURED · No.01</span></div>
+      <div class="cap"><b id="featT">이 연</b><span>FEATURED · No.01</span></div>
     </button>
   </div>
 </section>
@@ -306,14 +306,14 @@ footer b{color:var(--o);font-weight:400}
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="dbox" id="dbox"></div></div>
 
 <script>
-{
+(async()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st={get(k,d){try{const v=localStorage.getItem('bsklp-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bsklp-'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ── 작품 데이터: 여기만 고치면 돼 ──
    t 작품명 / g 장르 / d 한 줄 소개 / k 태그 / n 누적 대화 */
-const W=[
+let W=[
  {t:'이 연',g:'동양풍',n:'77만+',d:'끊어내려 할수록 더 깊이 얽히는 인연. 바스칼의 이름을 알린 대표작.',k:['애증','운명']},
  {t:'아르테온 발렌티스',g:'다크 판타지',n:'10.9만',d:'황실의 어둠 한가운데 선 남자.',k:['황실','집착']},
  {t:'이 연 후속작',g:'동양풍',d:'「이 연」 그 이후의 이야기.',k:['후속작']},
@@ -330,6 +330,7 @@ const W=[
  {t:'히어로 사냥',g:'현대 판타지',d:'영웅을 사냥하는 쪽의 이야기.',k:['현판']},
  {t:'당신의 온도',g:'현대',d:'닿을 듯 말 듯한 온도.',k:['잔잔']},
  {t:'윤재혁',g:'현대',d:'현대 로맨스.',k:['현대']}];
+try{const r=await fetch('works.json?'+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)W=j}}catch(e){}
 
 /* ── 이미지 저장 (IndexedDB, 없으면 '표지' 폴더) ── */
 let db=null;const mem={};
@@ -342,13 +343,15 @@ const fill=el=>{const w=W[+el.dataset.img];
  el.classList.remove('has');
  el.innerHTML=`<div class="em"><span>2 : 3</span><b>${esc(w.t)}</b><span>IMAGE</span></div>`;
  const im=new Image();im.alt=w.t;im.loading='lazy';
- const srcs=mem[w.t]?[mem[w.t]]:['webp','gif','jpg','png'].map(x=>'표지/'+encodeURIComponent(w.t)+'.'+x);let n=0;
+ const srcs=mem[w.t]?[mem[w.t]]:w.img?['표지/'+encodeURIComponent(w.img)+(w.v?'?v='+w.v:'')]:['webp','gif','jpg','png'].map(x=>'표지/'+encodeURIComponent(w.t)+'.'+x);let n=0;
  im.onload=()=>el.classList.add('has');im.onerror=()=>{n++;if(n<srcs.length)im.src=srcs[n];else im.remove()};
  im.src=srcs[0];el.prepend(im)};
 const fillAll=()=>document.querySelectorAll('[data-img]').forEach(fill);
 
 /* 이미지 넣기 버튼은 내 컴퓨터에서 열 때만 보임 (공개 사이트에선 '표지' 폴더 이미지만) */
 const EDIT=!/github\.io$/.test(location.hostname);
+
+$('#featT').textContent=W[0].t;$('.feat').setAttribute('aria-label',W[0].t+' 자세히 보기');
 
 /* ── 작품 목록 ── */
 const genres=['전체',...new Set(W.map(w=>w.g))];
@@ -446,7 +449,7 @@ const bgm=$('#bgm');
 bgm.addEventListener('click',()=>{try{
  if(timer){clearTimeout(timer);timer=null;ac.close();ac=null;bgm.classList.remove('on');$('#pl').textContent='▶';bgm.setAttribute('aria-label','배경음악 재생');return}
  ac=new (window.AudioContext||window.webkitAudioContext)();loop();bgm.classList.add('on');$('#pl').textContent='❚❚';bgm.setAttribute('aria-label','배경음악 정지')}catch(e){$('#nm').textContent='재생 불가'}});
-}
+})();
 </script>
 </body>
 </html>
