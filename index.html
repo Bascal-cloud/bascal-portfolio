@@ -86,7 +86,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 <header class="bar">
   <a class="logo" href="#top">BASC<span>A</span>L</a>
   <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#artist">ARTIST</a><a href="#guest">GUEST BOOK</a></nav>
-  <button class="bgm" id="bgm" aria-label="배경음악 재생"><span class="dot" id="pl">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm" id="nm">당근밭의 밤</span></button>
+  <button class="bgm" id="bgm" aria-label="배경음악 재생"><span class="dot" id="pl">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm" id="nm">Ballroom Serenade</span></button>
 </header>
 
 <style>
@@ -489,7 +489,7 @@ const synthOff=()=>{clearTimeout(timer);timer=null;if(ac)ac.close();ac=null};
 let playing=false;
 const toggle=async()=>{try{
  if(playing){if(useFile)au.pause();else synthOff();playing=false;setUI(false);return}
- if(useFile!==false){try{await au.play();useFile=true;$('#nm').textContent='BASCAL';playing=true;setUI(true);return}catch(e){useFile=false}}
+ if(useFile!==false){try{await au.play();useFile=true;$('#nm').textContent='Ballroom Serenade';playing=true;setUI(true);return}catch(e){useFile=false}}
  synthOn();playing=true;setUI(true)}catch(e){$('#nm').textContent='재생 불가'}};
 bgm.addEventListener('click',toggle);cd.addEventListener('click',toggle);
 })();
