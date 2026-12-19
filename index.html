@@ -96,7 +96,23 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .feat .cap{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;letter-spacing:.12em;color:#8d8781}
 .feat .cap b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:17px;letter-spacing:0;color:var(--w)}
 .feat:hover .ph img{filter:none}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feat{max-width:280px}}
+
+.featw{position:relative}
+.stack{position:relative;aspect-ratio:1/1}
+.stack .sl{position:absolute;inset:0;overflow:hidden;background:#222;clip-path:polygon(8% 0,100% 0,100% 92%,92% 100%,0 100%,0 8%);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s;opacity:0;transform:translateX(30%) rotate(10deg) scale(.8);pointer-events:none}
+.stack .sl img{width:100%;height:100%;object-fit:cover}
+.stack .sl.p0{opacity:1;transform:none;z-index:3}
+.stack .sl.p1{opacity:.55;transform:translate(16%,-7%) rotate(7deg) scale(.86);z-index:2;filter:grayscale(.6) brightness(.7)}
+.stack .sl.p2{opacity:.35;transform:translate(-14%,5%) rotate(-8deg) scale(.8);z-index:1;filter:grayscale(.8) brightness(.55)}
+.stack .sl.out{opacity:0;transform:translateX(-40%) rotate(-12deg) scale(.9);z-index:4}
+.fdesc{margin:8px 0 0;font-size:14px;color:#cfc9c2;min-height:2.6em;line-height:1.55}
+.featw .play{border-color:#5a5450;color:var(--w)}
+.featw .play:hover{border-color:var(--o)}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots i{flex:1;height:2px;background:#3a3531;position:relative;overflow:hidden}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--o);transform-origin:left;animation:dt 3.6s linear forwards}
+@keyframes dt{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.featw{max-width:300px}}
 </style>
 <main id="top">
 <section class="hero">
@@ -112,11 +128,16 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
         <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
       </div>
     </div>
-    <button class="feat" data-open="0" aria-label="이 연 자세히 보기">
+    <div class="featw">
+    <button class="feat" id="feat" data-open="0" aria-label="대표작 자세히 보기">
       <span class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#111" stroke="#3a3531"/><text font-size="10" fill="#fbfaf8" font-family="Pretendard Variable, Pretendard, sans-serif"><textPath href="#cp" textLength="286" lengthAdjust="spacing">DARK FANTASY · REGRET · OBSESSION · </textPath></text></svg></span>
-      <div class="ph" data-img="0"></div>
-      <div class="cap"><b id="featT">이 연</b><span>FEATURED · No.01</span></div>
+      <div class="stack" id="stack"></div>
+      <div class="cap"><b id="featT"></b><span id="featN">No.01</span></div>
     </button>
+    <p class="fdesc" id="featD"></p>
+    <a class="play" id="featP" href="#" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
@@ -359,7 +380,7 @@ const fillAll=()=>document.querySelectorAll('[data-img]').forEach(fill);
 /* 이미지 넣기 버튼은 내 컴퓨터에서 열 때만 보임 (공개 사이트에선 '표지' 폴더 이미지만) */
 const EDIT=!/github\.io$/.test(location.hostname);
 
-$('#featT').textContent=W[0].t;$('.feat').setAttribute('aria-label',W[0].t+' 자세히 보기');
+
 
 /* ── 작품 목록 ── */
 const genres=[...new Set(W.map(w=>w.g))].sort((a,b)=>a==='캐릭터'?-1:b==='캐릭터'?1:0);
@@ -440,6 +461,20 @@ loadG();
 /* ── 움직임 ── */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#intro');setTimeout(()=>intro.classList.add('out'),RM?0:1100);
+/* ── 첫 화면 대표작 슬라이드 ── */
+{const T=[...W.map((w,i)=>[w,i])].sort((a,b)=>(b[0].m||0)-(a[0].m||0)).slice(0,8);
+ const st_=$('#stack'),dots=$('#dots');let k=0;
+ const srcOf=w=>(w.img&&/^https?:/.test(w.img))?w.img:'표지/'+encodeURIComponent(w.img||w.t+'.webp');
+ st_.innerHTML=T.map(([w])=>`<div class="sl"><img src="${esc(srcOf(w))}" alt="" loading="eager"></div>`).join('');
+ dots.innerHTML=T.map(()=>'<i></i>').join('');
+ const sl=[...st_.children],dt=[...dots.children];
+ const show=()=>{const n=T.length;sl.forEach((e,j)=>{const d=(j-k+n)%n;e.className='sl'+(d===0?' p0':d===1?' p1':d===2?' p2':d===n-1?' out':'')});
+  dt.forEach((e,j)=>{e.className='';if(j===k){void e.offsetWidth;e.className='on'}});
+  const [w,i]=T[k];$('#featT').textContent=w.t;$('#featN').textContent='No.'+String(k+1).padStart(2,'0')+' · '+w.g;$('#featD').textContent=w.d;
+  $('#feat').dataset.open=i;$('#feat').setAttribute('aria-label',w.t+' 자세히 보기');const p=$('#featP');if(w.url){p.href=w.url;p.style.display=''}else p.style.display='none'};
+ let tm=null;const go=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>{k=(k+1)%T.length;show()},3600)};
+ show();go();
+ $('#feat').addEventListener('mouseenter',()=>clearInterval(tm));$('#feat').addEventListener('mouseleave',go);}
 {const tot=W.reduce((a,w)=>a+(w.m||0),0);$('#nW').textContent=W.length;if(tot)$('#nC').textContent=(Math.floor(tot/1e4))+'만+';}
 const tk=W.map(w=>`<span>${esc(w.t)}</span>`).join('');$('#tick').innerHTML=tk+tk;
 const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
