@@ -101,15 +101,31 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .thumbs button:hover{opacity:.85}
 .thumbs button.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--o);animation:dt 5s linear forwards}
 @keyframes dt{from{width:0}to{width:100%}}
+
+/* 글자형 첫 화면 (사진 없음) */
+.hero.txt .bg,.hero.txt .shade{display:none}
+.hero.txt{background:#0c0b0b;height:auto;min-height:min(86vh,760px)}
+.hero.txt .in{justify-content:center}
+.hero.txt h1{font-size:clamp(15px,1.4vw,18px);font-weight:600;color:#8d8781;letter-spacing:.02em;margin:0 0 18px;order:3}
+.hero.txt .quote{font-weight:800;font-size:clamp(34px,6vw,84px);line-height:1.12;letter-spacing:-.035em;max-width:14em;margin:0 0 22px;word-break:keep-all}
+.hero.txt .quote em{font-style:normal;color:var(--o)}
+.hero.txt .lead{display:none}
+.hero.txt .thumbs{flex-wrap:wrap;gap:6px 18px;max-width:640px;justify-content:flex-end}
+.hero.txt .thumbs button{width:auto;aspect-ratio:auto;opacity:.4;font-size:12px;outline:none;padding:4px 0}
+.hero.txt .thumbs button img{display:none}
+.hero.txt .thumbs button::before{content:attr(data-n);color:var(--o);margin-right:6px;font-size:10px;letter-spacing:.1em}
+.hero.txt .thumbs button.on{opacity:1}
+.hero.txt .thumbs button.on::after{bottom:-2px}
 @media(max-width:760px){.hero{height:auto;min-height:640px}.hero .bg .main{width:100%;height:62%;object-position:center 20%}.hero .shade{background:linear-gradient(0deg,#0c0b0b 38%,rgba(12,11,11,.4) 70%,rgba(12,11,11,.1))}.thumbs button:nth-child(n+6){display:none}}
 </style>
-<section class="hero" id="hero">
+<section class="hero txt" id="hero">
   <div class="bg" id="hbg"></div>
   <div class="shade"></div>
   <div class="in">
     <div class="k">BASCAL · 어두운 숲의 남자들</div>
     <div class="fade" id="hTxt">
       <div class="cnt" id="hCnt">01 / 08</div>
+      <p class="quote" id="hQ"></p>
       <h1 id="hT"></h1>
       <p class="lead" id="hD"></p>
     </div>
@@ -450,11 +466,11 @@ const intro=$('#intro');setTimeout(()=>intro.classList.add('out'),RM?0:1100);
  const srcOf=w=>(w.img&&/^https?:/.test(w.img))?w.img:'표지/'+encodeURIComponent(w.img||w.t+'.webp');
  const bg=$('#hbg'),th=$('#hTh');let k=0,tm=null;
  bg.innerHTML=T.map(([w])=>`<div class="sl"><img class="blur" src="${esc(srcOf(w))}" alt=""><img class="main" src="${esc(srcOf(w))}" alt=""></div>`).join('');
- th.innerHTML=T.map(([w],j)=>`<button aria-label="${esc(w.t)}" data-k="${j}"><img src="${esc(srcOf(w))}" alt=""></button>`).join('');
+ th.innerHTML=T.map(([w],j)=>`<button aria-label="${esc(w.t)}" data-k="${j}" data-n="${String(j+1).padStart(2,'0')}"><img src="${esc(srcOf(w))}" alt="">${$('#hero').classList.contains('txt')?esc(w.t):''}</button>`).join('');
  const sl=[...bg.children],tb=[...th.children];
  const show=(first)=>{const [w,i]=T[k];sl.forEach((e,j)=>e.classList.toggle('on',j===k));
   tb.forEach((e,j)=>{e.classList.remove('on');if(j===k){void e.offsetWidth;e.classList.add('on')}});
-  const tx=$('#hTxt');const put=()=>{$('#hCnt').textContent=String(k+1).padStart(2,'0')+' / '+String(T.length).padStart(2,'0')+'  ·  '+w.g;$('#hT').textContent=w.t;$('#hD').textContent=w.d;tx.classList.remove('out')};
+  const tx=$('#hTxt');const put=()=>{$('#hCnt').textContent=String(k+1).padStart(2,'0')+' / '+String(T.length).padStart(2,'0')+'  ·  '+w.g;$('#hT').textContent='— '+w.t;$('#hD').textContent=w.d;{const q=w.d.trim().replace(/[.。]+$/,'');$('#hQ').innerHTML=esc(q)+'<em>.</em>'};tx.classList.remove('out')};
   if(first)put();else{tx.classList.add('out');setTimeout(put,420)}
   $('#hM').dataset.open=i;const p=$('#hP');if(w.url){p.href=w.url;p.style.display=''}else p.style.display='none'};
  const go=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>{k=(k+1)%T.length;show()},5000)};
