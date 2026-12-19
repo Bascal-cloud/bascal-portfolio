@@ -64,12 +64,12 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .cd .jk{position:relative;z-index:2;width:92px;height:92px;background:#111 center/cover;box-shadow:0 10px 26px rgba(0,0,0,.28);overflow:hidden}
 .cd .jk::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 40%)}
 .cd .jk b{position:absolute;left:8px;bottom:7px;font-size:8px;letter-spacing:.32em;color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.cd .dk{position:relative;z-index:1;width:86px;height:86px;margin-left:-50px;border-radius:50%;
+.cd .dk{position:relative;z-index:1;width:86px;height:86px;margin-left:-50px;border-radius:50%!important;overflow:hidden;
  background:radial-gradient(circle,#d8d8d8 0 4px,#111 5px 6px,#2a2a2a 7px,transparent 26px),repeating-radial-gradient(circle,#161616 0 1px,#0b0b0b 1px 3px);
  box-shadow:0 8px 20px rgba(0,0,0,.3);transition:margin-left .6s cubic-bezier(.2,.7,.2,1)}
-.cd .dk::before{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--art) center/cover;opacity:.9;
+.cd .dk::before{content:"";position:absolute;inset:26px;border-radius:50%!important;background:var(--art) center/cover;opacity:.9;
  -webkit-mask:radial-gradient(circle,transparent 0 5px,#000 6px);mask:radial-gradient(circle,transparent 0 5px,#000 6px)}
-.cd .dk::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.12) 60deg,transparent 90deg 210deg,rgba(255,255,255,.08) 235deg,transparent 260deg)}
+.cd .dk::after{content:"";position:absolute;inset:0;border-radius:50%!important;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.12) 60deg,transparent 90deg 210deg,rgba(255,255,255,.08) 235deg,transparent 260deg)}
 .cd:hover .dk,.cd.on .dk{margin-left:-28px}
 .cd.on .dk{animation:spin 3.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
