@@ -69,74 +69,58 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 </header>
 
 <style>
-.hero{background:var(--b);color:var(--w);position:relative;overflow:hidden}
-.hero .ghost{position:absolute;left:-2vw;bottom:-4vw;font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:clamp(120px,24vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:1px #2c2826;letter-spacing:-.02em;pointer-events:none;white-space:nowrap;user-select:none}
-.hero .in{position:relative}
-.badge{position:absolute;width:118px;height:118px;left:-46px;top:-46px;z-index:2;pointer-events:none}
-.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
-.badge::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;background:var(--o)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.feat{position:relative}
-.feat .ph{transition:transform .2s ease-out}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.1s forwards}
-.hero h1 .ln:nth-child(2)>span{animation-delay:1.22s}
-@keyframes rise{to{transform:none}}
-@media(max-width:760px){.badge{width:90px;height:90px;left:auto;right:-30px;top:-30px}}
-.hero .in{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,110px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,6vw,90px);align-items:end}
+.hero{position:relative;background:#0c0b0b;color:var(--w);overflow:hidden;height:min(86vh,760px);min-height:520px}
+.hero .bg{position:absolute;inset:0}
+.hero .bg .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.hero .bg .sl.on{opacity:1}
+.hero .bg .blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(38px) brightness(.35) saturate(1.1)}
+.hero .bg .main{position:absolute;right:0;top:0;height:100%;width:min(64%,100vh);object-fit:cover;object-position:center 22%;transform:scale(1.04);transition:transform 6s ease-out}
+.hero .bg .sl.on .main{transform:none}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0c0b0b 0%,rgba(12,11,11,.92) 32%,rgba(12,11,11,.35) 58%,rgba(12,11,11,0) 75%),linear-gradient(0deg,rgba(12,11,11,.85),transparent 35%)}
+.hero .in{position:relative;z-index:2;max-width:1240px;height:100%;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,18px);display:flex;flex-direction:column;justify-content:flex-end}
 .hero .k{color:#8d8781}
-.hero h1{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:clamp(44px,7.5vw,88px);line-height:1.02;margin:18px 0 22px;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--o)}
-.hero .lead{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:17px;line-height:1.8;color:#cfc9c2;max-width:28em;margin:0 0 40px}
-.nums{display:flex;gap:clamp(24px,5vw,56px);flex-wrap:wrap}
-.nums strong{display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1;white-space:nowrap}
-.nums span{font-size:11px;letter-spacing:.16em;color:#8d8781}
-.feat{display:block;text-align:left}
-.feat .ph{background:#222}.feat .ph .em{color:#5e5852}.feat .ph .em b{color:#77716b}
-.feat .cap{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;letter-spacing:.12em;color:#8d8781}
-.feat .cap b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:17px;letter-spacing:0;color:var(--w)}
-.feat:hover .ph img{filter:none}
-
-.featw{position:relative}
-.stack{position:relative;aspect-ratio:1/1}
-.stack .sl{position:absolute;inset:0;overflow:hidden;background:#222;clip-path:polygon(8% 0,100% 0,100% 92%,92% 100%,0 100%,0 8%);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s;opacity:0;transform:translateX(30%) rotate(10deg) scale(.8);pointer-events:none}
-.stack .sl img{width:100%;height:100%;object-fit:cover}
-.stack .sl.p0{opacity:1;transform:none;z-index:3}
-.stack .sl.p1{opacity:.55;transform:translate(16%,-7%) rotate(7deg) scale(.86);z-index:2;filter:grayscale(.6) brightness(.7)}
-.stack .sl.p2{opacity:.35;transform:translate(-14%,5%) rotate(-8deg) scale(.8);z-index:1;filter:grayscale(.8) brightness(.55)}
-.stack .sl.out{opacity:0;transform:translateX(-40%) rotate(-12deg) scale(.9);z-index:4}
-.fdesc{margin:8px 0 0;font-size:14px;color:#cfc9c2;min-height:2.6em;line-height:1.55}
-.featw .play{border-color:#5a5450;color:var(--w)}
-.featw .play:hover{border-color:var(--o)}
-.dots{display:flex;gap:6px;margin-top:14px}
-.dots i{flex:1;height:2px;background:#3a3531;position:relative;overflow:hidden}
-.dots i.on::after{content:"";position:absolute;inset:0;background:var(--o);transform-origin:left;animation:dt 3.6s linear forwards}
-@keyframes dt{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.featw{max-width:300px}}
+.hero .cnt{font-size:12px;letter-spacing:.3em;color:var(--o);margin:18px 0 10px}
+.hero h1{font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;max-width:11em;word-break:keep-all}
+.hero .lead{font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:#d6d0c9;max-width:26em;margin:0 0 30px;min-height:3.4em}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .acts a,.hero .acts button{min-height:50px;padding:0 22px;display:inline-flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.hero .acts .go{background:var(--w);color:var(--b)}
+.hero .acts .go:hover{background:var(--o)}
+.hero .acts .more{border:1px solid #5a5450;color:var(--w)}
+.hero .acts .more:hover{border-color:var(--w)}
+.hero .fade{transition:opacity .45s,transform .45s}
+.hero .fade.out{opacity:0;transform:translateY(8px)}
+.hero .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(30px,5vw,56px);flex-wrap:wrap}
+.nums{display:flex;gap:clamp(20px,4vw,44px)}
+.nums strong{display:block;font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1;white-space:nowrap}
+.nums span{font-size:10px;letter-spacing:.16em;color:#8d8781}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:clamp(44px,5vw,64px);aspect-ratio:1/1;overflow:hidden;opacity:.45;transition:opacity .3s,outline-color .3s;outline:1px solid transparent;outline-offset:2px;position:relative}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{opacity:1;outline-color:var(--o)}
+.thumbs button:hover{opacity:.85}
+.thumbs button.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--o);animation:dt 5s linear forwards}
+@keyframes dt{from{width:0}to{width:100%}}
+@media(max-width:760px){.hero{height:auto;min-height:640px}.hero .bg .main{width:100%;height:62%;object-position:center 20%}.hero .shade{background:linear-gradient(0deg,#0c0b0b 38%,rgba(12,11,11,.4) 70%,rgba(12,11,11,.1))}.thumbs button:nth-child(n+6){display:none}}
 </style>
-<main id="top">
-<section class="hero">
-  <div class="ghost" aria-hidden="true">BASCAL</div>
+<section class="hero" id="hero">
+  <div class="bg" id="hbg"></div>
+  <div class="shade"></div>
   <div class="in">
-    <div>
-      <div class="k">BASCAL · PORTFOLIO 2026</div>
-      <h1><span class="ln"><span>어두운 숲의</span></span><span class="ln"><span>남자들<em>.</em></span></span></h1>
-      <p class="lead">후회와 애증, 집착. 끝내 놓지 못한 마음을 캐릭터로 빚어온 바스칼의 작품집.</p>
+    <div class="k">BASCAL · 어두운 숲의 남자들</div>
+    <div class="fade" id="hTxt">
+      <div class="cnt" id="hCnt">01 / 08</div>
+      <h1 id="hT"></h1>
+      <p class="lead" id="hD"></p>
+    </div>
+    <div class="acts"><a class="go" id="hP" href="#" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a><button class="more" id="hM" data-open="0">작품 소개</button></div>
+    <div class="foot">
       <div class="nums">
         <div><strong id="nW">80</strong><span>WORKS</span></div>
         <div><strong id="nC">31만+</strong><span>CRACK CHATS</span></div>
         <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
       </div>
-    </div>
-    <div class="featw">
-    <button class="feat" id="feat" data-open="0" aria-label="대표작 자세히 보기">
-      <span class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#111" stroke="#3a3531"/><text font-size="10" fill="#fbfaf8" font-family="Pretendard Variable, Pretendard, sans-serif"><textPath href="#cp" textLength="286" lengthAdjust="spacing">DARK FANTASY · REGRET · OBSESSION · </textPath></text></svg></span>
-      <div class="stack" id="stack"></div>
-      <div class="cap"><b id="featT"></b><span id="featN">No.01</span></div>
-    </button>
-    <p class="fdesc" id="featD"></p>
-    <a class="play" id="featP" href="#" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a>
-    <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="thumbs" id="hTh" aria-label="대표작 고르기"></div>
     </div>
   </div>
 </section>
@@ -461,20 +445,21 @@ loadG();
 /* ── 움직임 ── */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#intro');setTimeout(()=>intro.classList.add('out'),RM?0:1100);
-/* ── 첫 화면 대표작 슬라이드 ── */
+/* ── 첫 화면 풀배경 슬라이드 ── */
 {const T=[...W.map((w,i)=>[w,i])].sort((a,b)=>(b[0].m||0)-(a[0].m||0)).slice(0,8);
- const st_=$('#stack'),dots=$('#dots');let k=0;
  const srcOf=w=>(w.img&&/^https?:/.test(w.img))?w.img:'표지/'+encodeURIComponent(w.img||w.t+'.webp');
- st_.innerHTML=T.map(([w])=>`<div class="sl"><img src="${esc(srcOf(w))}" alt="" loading="eager"></div>`).join('');
- dots.innerHTML=T.map(()=>'<i></i>').join('');
- const sl=[...st_.children],dt=[...dots.children];
- const show=()=>{const n=T.length;sl.forEach((e,j)=>{const d=(j-k+n)%n;e.className='sl'+(d===0?' p0':d===1?' p1':d===2?' p2':d===n-1?' out':'')});
-  dt.forEach((e,j)=>{e.className='';if(j===k){void e.offsetWidth;e.className='on'}});
-  const [w,i]=T[k];$('#featT').textContent=w.t;$('#featN').textContent='No.'+String(k+1).padStart(2,'0')+' · '+w.g;$('#featD').textContent=w.d;
-  $('#feat').dataset.open=i;$('#feat').setAttribute('aria-label',w.t+' 자세히 보기');const p=$('#featP');if(w.url){p.href=w.url;p.style.display=''}else p.style.display='none'};
- let tm=null;const go=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>{k=(k+1)%T.length;show()},3600)};
- show();go();
- $('#feat').addEventListener('mouseenter',()=>clearInterval(tm));$('#feat').addEventListener('mouseleave',go);}
+ const bg=$('#hbg'),th=$('#hTh');let k=0,tm=null;
+ bg.innerHTML=T.map(([w])=>`<div class="sl"><img class="blur" src="${esc(srcOf(w))}" alt=""><img class="main" src="${esc(srcOf(w))}" alt=""></div>`).join('');
+ th.innerHTML=T.map(([w],j)=>`<button aria-label="${esc(w.t)}" data-k="${j}"><img src="${esc(srcOf(w))}" alt=""></button>`).join('');
+ const sl=[...bg.children],tb=[...th.children];
+ const show=(first)=>{const [w,i]=T[k];sl.forEach((e,j)=>e.classList.toggle('on',j===k));
+  tb.forEach((e,j)=>{e.classList.remove('on');if(j===k){void e.offsetWidth;e.classList.add('on')}});
+  const tx=$('#hTxt');const put=()=>{$('#hCnt').textContent=String(k+1).padStart(2,'0')+' / '+String(T.length).padStart(2,'0')+'  ·  '+w.g;$('#hT').textContent=w.t;$('#hD').textContent=w.d;tx.classList.remove('out')};
+  if(first)put();else{tx.classList.add('out');setTimeout(put,420)}
+  $('#hM').dataset.open=i;const p=$('#hP');if(w.url){p.href=w.url;p.style.display=''}else p.style.display='none'};
+ const go=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>{k=(k+1)%T.length;show()},5000)};
+ th.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;k=+b.dataset.k;show();go()});
+ show(true);go();}
 {const tot=W.reduce((a,w)=>a+(w.m||0),0);$('#nW').textContent=W.length;if(tot)$('#nC').textContent=(Math.floor(tot/1e4))+'만+';}
 const tk=W.map(w=>`<span>${esc(w.t)}</span>`).join('');$('#tick').innerHTML=tk+tk;
 const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
