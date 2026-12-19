@@ -127,7 +127,7 @@ html[data-t="L"] .gbf{color:#fff}
 
 <header class="bar">
   <a class="logo" href="#top">BASC<span>A</span>L</a>
-  <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#guest" class="gbn">방명록</a></nav>
+  <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#guest">GUEST BOOK</a></nav>
   <button class="thm" id="thm" type="button"><i aria-hidden="true"></i><span id="thmT"></span></button>
   <button class="bgm" id="bgm" aria-label="배경음악 재생"><span class="dot" id="pl">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm" id="nm">Ballroom Serenade</span></button>
 </header>
@@ -196,6 +196,19 @@ html[data-t="L"] .gbf{color:#fff}
     </div>
   </div>
 </section>
+<section class="gb" id="guest">
+  <div class="in">
+    <div class="k"><span class="sn">01</span>GUEST BOOK</div>
+    <h2>방명록</h2>
+    <form id="gf">
+      <input id="gn" maxlength="20" placeholder="이름" required aria-label="이름">
+      <textarea id="gm" maxlength="300" rows="1" placeholder="한마디 남기기" required aria-label="내용"></textarea>
+      <button>남기기</button>
+    </form>
+    <div id="glist"></div>
+    
+  </div>
+</section>
 
 <style>
 .works{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(5vw,18px)}
@@ -243,7 +256,7 @@ html[data-t="L"] .gbf{color:#fff}
 
 <section class="works" id="works">
   <div class="whd">
-    <div><div class="k"><span class="sn">01</span>SELECTED WORKS</div><h2>작품 <small id="cnt"></small></h2></div>
+    <div><div class="k"><span class="sn">02</span>SELECTED WORKS</div><h2>작품 <small id="cnt"></small></h2></div>
     <div class="ctl" id="ctl"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -304,7 +317,8 @@ html[data-t="L"] .gbf{color:#fff}
 
 <style>
 .gb{border-top:1px solid var(--b);background:var(--g3)}
-.gb .in{max-width:820px;margin:0 auto;padding:clamp(56px,8vw,100px) max(5vw,18px)}
+.gb .in{max-width:820px;margin:0 auto;padding:clamp(44px,6vw,72px) max(5vw,18px)}
+#glist{max-height:340px;overflow-y:auto}
 .gb h2{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1;margin:12px 0 28px}
 .gb form{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:0;border-bottom:1px solid var(--b)}
 .gb input,.gb textarea{font:16px "Pretendard Variable",Pretendard,sans-serif;color:var(--b);background:transparent;border:0;border-right:1px solid var(--g2);padding:12px 4px;min-height:48px;resize:none}
@@ -320,19 +334,7 @@ html[data-t="L"] .gbf{color:#fff}
 footer{background:var(--b);color:var(--mu);padding:26px max(5vw,18px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.12em}
 footer b{color:var(--o);font-weight:400}
 </style>
-<section class="gb" id="guest">
-  <div class="in">
-    <div class="k"><span class="sn">03</span>GUEST BOOK</div>
-    <h2>방명록</h2>
-    <form id="gf">
-      <input id="gn" maxlength="20" placeholder="이름" required aria-label="이름">
-      <textarea id="gm" maxlength="300" rows="1" placeholder="한마디 남기기" required aria-label="내용"></textarea>
-      <button>남기기</button>
-    </form>
-    <div id="glist"></div>
-    
-  </div>
-</section>
+
 </main>
 <footer><span>© BASCAL · 바스칼</span><b>어두운 숲의 토끼</b></footer>
 
@@ -517,11 +519,9 @@ const toggle=async()=>{try{
 bgm.addEventListener('click',toggle);cd.addEventListener('click',toggle);
 })();
 </script>
-<a class="gbf" id="gbf" href="#guest">✎ 방명록 쓰기</a>
 <button class="cd" id="cd" aria-label="배경음악 재생" style="--art:url('표지/world_lunaria.webp')"><span class="jk" style="background-image:url('표지/world_lunaria.webp')"><b>BASCAL</b></span><span class="dk" aria-hidden="true"></span><span class="lb" id="cdl">▶ 음악 켜기</span></button>
 <script>(()=>{const h=document.documentElement,b=document.getElementById('thm'),tx=document.getElementById('thmT');
 const ui=()=>{const dark=h.dataset.t!=='L';tx.textContent=dark?'밝은 테마':'어두운 테마';b.setAttribute('aria-label',dark?'밝은 테마로 바꾸기':'어두운 테마로 바꾸기')};
 b.addEventListener('click',()=>{h.dataset.t=h.dataset.t==='L'?'4':'L';try{localStorage.setItem('bascal-theme',h.dataset.t)}catch(e){}ui()});ui()})();</script>
-<script>(()=>{const f=document.getElementById('gbf'),g=document.getElementById('guest');if(!f||!g||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>es.forEach(e=>f.classList.toggle('hide',e.isIntersecting)),{threshold:.15}).observe(g)})();</script>
 </body>
 </html>
