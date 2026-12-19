@@ -177,10 +177,10 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .play.big:hover{background:var(--o);color:var(--b)}
 </style>
 <style>
-.tick{background:var(--o);color:var(--b);overflow:hidden;white-space:nowrap;border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
-.tick .tr{display:inline-flex;animation:tk 60s linear infinite;padding:14px 0}
-.tick span{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,26px);padding:0 22px;display:inline-flex;align-items:center;gap:44px}
-.tick span::after{content:"✦";font-size:14px}
+.tick{background:var(--b);color:#8d8781;overflow:hidden;white-space:nowrap;border-top:1px solid #2c2826;border-bottom:1px solid #2c2826}
+.tick .tr{display:inline-flex;animation:tk 90s linear infinite;padding:12px 0}
+.tick span{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:500;font-size:13px;letter-spacing:.04em;padding:0 18px;display:inline-flex;align-items:center;gap:36px}
+.tick span::after{content:"✦";font-size:9px;color:var(--o)}
 .tick:hover .tr{animation-play-state:paused}
 @keyframes tk{to{transform:translateX(-50%)}}
 </style>
