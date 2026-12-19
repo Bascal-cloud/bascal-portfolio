@@ -155,7 +155,7 @@ html[data-t="L"] .gbf{color:#fff}
 .hero .fade{transition:opacity .45s,transform .45s}
 .hero .fade.out{opacity:0;transform:translateY(8px)}
 .hero .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(30px,5vw,56px);flex-wrap:wrap}
-.nums{display:flex;gap:clamp(20px,4vw,44px)}
+.nums{display:flex;flex-wrap:wrap;gap:14px clamp(20px,4vw,44px)}
 .nums strong{display:block;font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1;white-space:nowrap}
 .nums span{font-size:10px;letter-spacing:.16em;color:var(--mu)}
 .thumbs{display:flex;gap:8px}
@@ -193,6 +193,8 @@ html[data-t="L"] .gbf{color:#fff}
     <div class="nums">
       <div><strong id="nW">80</strong><span>WORKS</span></div>
       <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
+      <div class="vis"><strong id="vT">–</strong><span>TODAY</span></div>
+      <div class="vis"><strong id="vA">–</strong><span>TOTAL</span></div>
     </div>
   </div>
 </section>
@@ -394,6 +396,7 @@ html[data-t="L"] .xt .dl{color:#fff}
 footer{background:var(--b);color:var(--mu);padding:26px max(5vw,18px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.12em}
 footer b{color:var(--o);font-weight:400}
 
+.nums .vis strong{color:var(--o)}
 /* 방명록 v2 */
 .gb{border-top:0;background:var(--g3);position:relative}
 .gb::before,.gb::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(1100px,90%);height:1px;background:linear-gradient(90deg,transparent,var(--o),transparent);opacity:.55}
@@ -574,6 +577,15 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
  busy=false;btn.textContent='남기기'});
 const alertBox=m=>{let n=$('#gmsg');if(!n){n=document.createElement('p');n.id='gmsg';n.className='note';n.style.margin='10px 0 0';$('#gf').after(n)}n.textContent=m;setTimeout(()=>{n.textContent=''},4000)};
 loadG();
+
+/* ── 방문자 수 (브라우저당 하루 1번만 셈) ── */
+(async()=>{if(!live)return;try{
+ const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});let seen='';try{seen=localStorage.getItem('bascal-visit')}catch(e){}
+ const fn=seen===day?'stats':'hit';
+ const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:'{}'});if(!r.ok)throw 0;const j=await r.json();
+ if(fn==='hit'){try{localStorage.setItem('bascal-visit',day)}catch(e){}}
+ const f=n=>Number(n).toLocaleString('ko-KR');$('#vT').textContent=f(j.today);$('#vA').textContent=f(j.total);
+}catch(e){document.querySelectorAll('.vis').forEach(x=>x.style.display='none')}})();
 
 /* ── 움직임 ── */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
