@@ -128,7 +128,6 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
     <div class="who"><b>BASCAL</b><span>어두운 숲의 남자들 · 크랙 전속 작가</span></div>
     <div class="nums">
       <div><strong id="nW">80</strong><span>WORKS</span></div>
-      <div><strong id="nC">31만+</strong><span>CRACK CHATS</span></div>
       <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
     </div>
   </div>
@@ -393,7 +392,7 @@ const renderW=()=>{
   <div class="tt">${esc(w.t)}</div>
   <div class="lg">${esc(w.d)}</div>
   ${w.k&&w.k.length?`<div class="tg">${esc(w.k.map(x=>'#'+x).join('  '))}</div>`:''}
-  <div class="st"><span>크랙 · ${esc(w.g)}</span><span>${w.n?`대화 <b>${esc(w.n)}</b>`:'NEW'}</span></div></button>
+  <div class="st"><span>크랙 · ${esc(w.g)}</span></div></button>
   ${w.url?`<a class="play" href="${esc(w.url)}" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a>`:''}</div>`).join('');
  document.querySelectorAll('#grid [data-img]').forEach(fill)};
 $('#ctl').addEventListener('click',e=>{const g=e.target.closest('[data-g]'),s=e.target.closest('[data-s]');
@@ -405,7 +404,7 @@ const open=i=>{cur=i;const w=W[i];if(!dlg.classList.contains('on'))last=document
  $('#dbox').innerHTML=`<button class="x" id="dx" aria-label="닫기">✕</button>
  <div class="pic"><div class="ph${w.g==='캐릭터'?' sq':''}" data-img="${i}"></div></div>
  <div class="tx"><div class="k">No.${String(i+1).padStart(2,'0')} · ${esc(w.g)}</div><h3 id="dT">${esc(w.t)}</h3>
- <dl><div><dt>작가</dt><dd>바스칼</dd></div><div><dt>분류</dt><dd>크랙 ${esc(w.g)}</dd></div>${w.n?`<div><dt>누적 대화</dt><dd>${esc(w.n)}</dd></div>`:''}${w.pub?`<div><dt>공개일</dt><dd>${esc(w.pub.replace(/-/g,'.'))}</dd></div>`:''}</dl>
+ <dl><div><dt>작가</dt><dd>바스칼</dd></div><div><dt>분류</dt><dd>크랙 ${esc(w.g)}</dd></div>${w.pub?`<div><dt>공개일</dt><dd>${esc(w.pub.replace(/-/g,'.'))}</dd></div>`:''}</dl>
  <p>${esc(w.d)}</p>
  ${w.url?`<a class="play big" href="${esc(w.url)}" target="_blank" rel="noopener">크랙에서 플레이하기 <span aria-hidden="true">↗</span></a>`:''}
  ${EDIT?`<div class="img-ctl"><label>이미지 넣기 (2:3)<input type="file" accept="image/*" id="fi"></label>${mem[w.t]?'<button id="rm">이미지 지우기</button>':''}</div>`:''}
@@ -454,7 +453,7 @@ loadG();
 /* ── 움직임 ── */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#intro');setTimeout(()=>intro.classList.add('out'),RM?0:1100);
-{const tot=W.reduce((a,w)=>a+(w.m||0),0);$('#nW').textContent=W.length;if(tot)$('#nC').textContent=(Math.floor(tot/1e4))+'만+';}
+{const tot=W.reduce((a,w)=>a+(w.m||0),0);$('#nW').textContent=W.length;}
 const tk=W.map(w=>`<span>${esc(w.t)}</span>`).join('');$('#tick').innerHTML=tk+tk;
 const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
