@@ -448,10 +448,10 @@ renderW();fillAll();dbOpen().then(dbAll).then(fillAll);
 
 /* ── 방명록 (Supabase) ──
    SB_URL / SB_KEY 를 채우면 모든 방문자가 같은 방명록을 봄. 비어 있으면 이 브라우저에만 저장 */
-const SB_URL='';
-const SB_KEY='';
+const SB_URL='https://lbhvabxixegcrznizkef.supabase.co';
+const SB_KEY='sb_publishable_o0NYNiAFQsdQjk3RKlKQBA_smXt_m_8';
 const live=!!(SB_URL&&SB_KEY);
-const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const H={apikey:SB_KEY,'Content-Type':'application/json'};
 const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'':(d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'))};
 let gb=[];
 const renderG=msg=>{$('#glist').innerHTML=msg?`<p class="note" style="margin:16px 0 0">${esc(msg)}</p>`:gb.length?gb.map((g,i)=>`<div class="ent"><div class="who">${esc(g.name)}<small>${esc(fmt(g.created_at))}${live?'':` · <button class="del" data-i="${i}">삭제</button>`}</small></div><p>${esc(g.message)}</p></div>`).join(''):'<p class="note" style="margin:16px 0 0">첫 방명록을 남겨주세요.</p>'};
