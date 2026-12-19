@@ -110,6 +110,15 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .cd:hover .lb,.cd:focus-visible .lb{opacity:1;transform:none}
 @media(max-width:600px){.cd .jk{width:66px;height:66px}.cd .dk{width:62px;height:62px;margin-left:-38px}.cd .dk::before{inset:19px}.cd:hover .dk,.cd.on .dk{margin-left:-20px}}
 @media(prefers-reduced-motion:reduce){.cd.on .dk{animation:none}}
+
+/* 방명록 바로가기 */
+.gbf{position:fixed;right:clamp(14px,2.4vw,30px);bottom:calc(clamp(14px,2.4vw,30px) + 104px);z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:var(--o);color:var(--w);font-size:13px;font-weight:600;letter-spacing:.04em;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s,opacity .3s}
+.gbf:hover{transform:translateY(-2px)}
+.gbf.hide{opacity:0;pointer-events:none}
+html[data-t="L"] .gbf{color:#fff}
+@media(max-width:600px){.gbf{bottom:calc(14px + 78px);padding:0 13px;font-size:12px}}
+.nav a.gbn{border:1px solid var(--o);color:var(--o);padding:6px 12px}
+.nav a.gbn:hover{background:var(--o);color:var(--w)}
 </style>
 </head>
 <body>
@@ -118,7 +127,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 
 <header class="bar">
   <a class="logo" href="#top">BASC<span>A</span>L</a>
-  <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#guest">GUEST BOOK</a></nav>
+  <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#guest" class="gbn">방명록</a></nav>
   <button class="thm" id="thm" type="button"><i aria-hidden="true"></i><span id="thmT"></span></button>
   <button class="bgm" id="bgm" aria-label="배경음악 재생"><span class="dot" id="pl">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm" id="nm">Ballroom Serenade</span></button>
 </header>
@@ -508,9 +517,11 @@ const toggle=async()=>{try{
 bgm.addEventListener('click',toggle);cd.addEventListener('click',toggle);
 })();
 </script>
+<a class="gbf" id="gbf" href="#guest">✎ 방명록 쓰기</a>
 <button class="cd" id="cd" aria-label="배경음악 재생" style="--art:url('표지/world_lunaria.webp')"><span class="jk" style="background-image:url('표지/world_lunaria.webp')"><b>BASCAL</b></span><span class="dk" aria-hidden="true"></span><span class="lb" id="cdl">▶ 음악 켜기</span></button>
 <script>(()=>{const h=document.documentElement,b=document.getElementById('thm'),tx=document.getElementById('thmT');
 const ui=()=>{const dark=h.dataset.t!=='L';tx.textContent=dark?'밝은 테마':'어두운 테마';b.setAttribute('aria-label',dark?'밝은 테마로 바꾸기':'어두운 테마로 바꾸기')};
 b.addEventListener('click',()=>{h.dataset.t=h.dataset.t==='L'?'4':'L';try{localStorage.setItem('bascal-theme',h.dataset.t)}catch(e){}ui()});ui()})();</script>
+<script>(()=>{const f=document.getElementById('gbf'),g=document.getElementById('guest');if(!f||!g||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>es.forEach(e=>f.classList.toggle('hide',e.isIntersecting)),{threshold:.15}).observe(g)})();</script>
 </body>
 </html>
