@@ -198,8 +198,8 @@ const newest=[...W].sort((a,b)=>(b.pub||'').localeCompare(a.pub||''))[0];
 const C=byPop.filter(w=>w.g==='캐릭터'),S=byPop.filter(w=>w.g==='스토리');
 $('#cnt').textContent=W.length+'편';
 
-/* 첫 화면: 스토리 표지(세로 그림) + 인기 캐릭터 */
-const H=[...S,...C.slice(0,3)];
+/* 첫 화면: 인기 캐릭터 (그림에 글씨 없는 것) */
+const H=C.slice(0,6);
 $('#hs').innerHTML=H.map(w=>`<div class="sl"><img src="${esc(src(w))}" alt=""></div>`).join('');
 $('#hd').innerHTML=H.map((w,i)=>`<button aria-label="${esc(w.t)}" data-i="${i}"></button>`).join('');
 const sl=[...$('#hs').children],dt=[...$('#hd').children];let k=0,tm;
