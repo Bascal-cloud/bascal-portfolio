@@ -362,13 +362,13 @@ const EDIT=!/github\.io$/.test(location.hostname);
 $('#featT').textContent=W[0].t;$('.feat').setAttribute('aria-label',W[0].t+' 자세히 보기');
 
 /* ── 작품 목록 ── */
-const genres=['전체',...new Set(W.map(w=>w.g))];
+const genres=[...new Set(W.map(w=>w.g))].sort((a,b)=>a==='캐릭터'?-1:b==='캐릭터'?1:0);
 const tn=w=>w.n?parseFloat(w.n)*(w.n.includes('만')?1e4:1):0;
-let gen=st.get('gen','전체'),sort=st.get('sort','talk');if(!['talk','new','abc'].includes(sort))sort='talk';if(!genres.includes(gen))gen='전체';
+let gen=st.get('gen',genres[0]),sort=st.get('sort','talk');if(!['talk','new','abc'].includes(sort))sort='talk';if(!genres.includes(gen))gen=genres[0];
 const renderW=()=>{
  $('#ctl').innerHTML=genres.map(g=>`<button data-g="${esc(g)}" aria-pressed="${g===gen}">${esc(g)}</button>`).join('')+'<span class="sep"></span>'+
   [['talk','인기순'],['new','최신순'],['abc','가나다순']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sort}">${l}</button>`).join('');
- let L=W.map((w,i)=>[w,i]).filter(([w])=>gen==='전체'||w.g===gen);
+ let L=W.map((w,i)=>[w,i]).filter(([w])=>w.g===gen);
  if(sort==='talk')L.sort((a,b)=>(b[0].m||tn(b[0]))-(a[0].m||tn(a[0])));
  if(sort==='new')L.sort((a,b)=>(b[0].pub||'').localeCompare(a[0].pub||''));
  if(sort==='abc')L.sort((a,b)=>a[0].t.localeCompare(b[0].t,'ko'));
