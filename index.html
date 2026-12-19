@@ -127,7 +127,7 @@ html[data-t="L"] .gbf{color:#fff}
 
 <header class="bar">
   <a class="logo" href="#top">BASC<span>A</span>L</a>
-  <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#guest">GUEST BOOK</a></nav>
+  <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#theme">THEME</a><a href="#guest">GUEST BOOK</a></nav>
   <button class="thm" id="thm" type="button"><i aria-hidden="true"></i><span id="thmT"></span></button>
   <button class="bgm" id="bgm" aria-label="배경음악 재생"><span class="dot" id="pl">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm" id="nm">Ballroom Serenade</span></button>
 </header>
@@ -304,6 +304,62 @@ html[data-t="L"] .gbf{color:#fff}
     <div class="all"><a href="https://bascal-cloud.github.io/edd/fn/" target="_blank" rel="noopener">에테리아 전기 전체 보기 ↗</a></div>
   </div>
 </section>
+<style>
+.xt{border-top:1px solid var(--g2)}
+.xt>.in{max-width:1100px;margin:0 auto;padding:clamp(52px,7vw,96px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:800px){.xt>.in{grid-template-columns:minmax(0,1fr)}}
+.xt .en{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;letter-spacing:.08em;color:var(--o)}
+.xt h2{font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:4px 0 14px}
+.xt .lead{margin:0 0 22px;color:var(--g1);font-size:14px;line-height:1.8}
+.xt .dl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;background:var(--o);color:var(--w);font-size:14px;font-weight:600;letter-spacing:.06em;transition:filter .25s}
+.xt .dl:hover{filter:brightness(1.1)}
+html[data-t="L"] .xt .dl{color:#fff}
+.xt .ver{display:block;margin-top:10px;font-size:12px;color:var(--g1)}
+.xt ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px;font-size:13px;color:var(--g1)}
+.xt ol li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px}
+.xt ol li::before{content:counter(s);width:22px;height:22px;border:1px solid var(--o);color:var(--o);display:grid;place-items:center;font-size:11px}
+.xt ol code{font-size:12px;background:var(--g3);padding:1px 6px;color:var(--b)}
+.xt .note2{margin-top:16px;font-size:12px;color:var(--g1)}
+/* 미리보기 */
+.xp{background:#0e0c0f;padding:28px 22px;display:flex;flex-direction:column;gap:16px;border:1px solid #2c2621;font-family:"Gowun Batang",serif}
+.xp .nm{color:#c9a45c;font-size:13px;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.xp .nm::before{content:"";width:6px;height:6px;background:#c9a45c;transform:rotate(45deg)}
+.xp .nm::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#7a6238,transparent)}
+.xp .bb{position:relative;padding:14px 16px;color:#ece3d3;font-size:14px;line-height:1.7;background:#7a6238;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.xp .bb::before{content:"";position:absolute;inset:1px;background:#1d1820;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);z-index:0}
+.xp .bb span{position:relative;z-index:1}
+.xp .na{color:#cfc5b6;font-size:13px;line-height:1.8;margin:0}
+.xp .na u{text-decoration:none;border-bottom:1px dotted #c9a45c;color:#e6cf9c}
+.xp .st{border:1px solid #3a3024;padding:10px 12px;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12px;color:#bcb09e;display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 10px;align-items:center}
+.xp .st b{color:#c9a45c;font-weight:500}
+.xp .ga{height:4px;background:#2c2621;position:relative}.xp .ga i{position:absolute;inset:0 auto 0 0;width:72%;background:linear-gradient(90deg,#7a6238,#c9a45c)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap">
+<section class="xt" id="theme">
+  <div class="in">
+    <div>
+      <span class="en">Rofan Theme for Crack</span>
+      <h2>바스칼 로판 테마<br>크롬 확장 프로그램</h2>
+      <p class="lead">크랙에서 바스칼 작품을 플레이할 때만 대화창이 흑단과 금빛의 로판 분위기로 바뀌어요. 다른 작품에는 적용되지 않아요. 용어에 마우스를 올리면 설명 카드가 뜨고, 호감도는 게이지로 보여요.</p>
+      <a class="dl" href="ext/bascal-rofan-theme.zip" download>⤓ 무료 다운로드</a>
+      <span class="ver">v0.4.0 · PC 크롬 / 엣지 · 무료</span>
+      <ol>
+        <li><span>받은 파일의 압축을 풀어요.</span></li>
+        <li><span>크롬 주소창에 <code>chrome://extensions</code> 를 입력해요.</span></li>
+        <li><span>오른쪽 위 <b>개발자 모드</b>를 켜요.</span></li>
+        <li><span><b>압축해제된 확장 프로그램을 로드합니다</b>를 눌러 푼 폴더를 선택하면 끝!</span></li>
+      </ol>
+      <p class="note2">새 작품이 나오면 테마가 자동으로 적용돼요. 휴대폰 앱에서는 사용할 수 없어요.</p>
+    </div>
+    <div class="xp" aria-label="테마 미리보기">
+      <div class="nm">비젤</div>
+      <div class="bb"><span>"그때는, 우리가 열렬히 사랑하기를."</span></div>
+      <p class="na">붉은 눈동자가 당신을 오래 바라본다. <u>전생</u>의 기억이 천천히 되살아나는 밤이었다.</p>
+      <div class="st"><b>장소</b><span>마왕성 · 달의 첨탑</span><b>호감도</b><div class="ga"><i></i></div></div>
+    </div>
+  </div>
+</section>
+
 
 <style>
 .artist{border-top:1px solid var(--b)}
