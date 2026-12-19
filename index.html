@@ -58,6 +58,25 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 #intro .w span{display:inline-block;opacity:0;transform:translateY(14px);animation:up .6s ease forwards}
 #intro .w span.o{color:var(--o)}
 @keyframes up{to{opacity:1;transform:none}}
+
+/* CD 플레이어 */
+.cd{position:fixed;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);z-index:60;display:flex;align-items:center;gap:0;cursor:pointer;background:none;border:0;padding:0;min-height:44px;font:inherit;color:inherit}
+.cd .jk{position:relative;z-index:2;width:92px;height:92px;background:#111 center/cover;box-shadow:0 10px 26px rgba(0,0,0,.28);overflow:hidden}
+.cd .jk::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 40%)}
+.cd .jk b{position:absolute;left:8px;bottom:7px;font-size:8px;letter-spacing:.32em;color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cd .dk{position:relative;z-index:1;width:86px;height:86px;margin-left:-50px;border-radius:50%;
+ background:radial-gradient(circle,#d8d8d8 0 4px,#111 5px 6px,#2a2a2a 7px,transparent 26px),repeating-radial-gradient(circle,#161616 0 1px,#0b0b0b 1px 3px);
+ box-shadow:0 8px 20px rgba(0,0,0,.3);transition:margin-left .6s cubic-bezier(.2,.7,.2,1)}
+.cd .dk::before{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--art) center/cover;opacity:.9;
+ -webkit-mask:radial-gradient(circle,transparent 0 5px,#000 6px);mask:radial-gradient(circle,transparent 0 5px,#000 6px)}
+.cd .dk::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.12) 60deg,transparent 90deg 210deg,rgba(255,255,255,.08) 235deg,transparent 260deg)}
+.cd:hover .dk,.cd.on .dk{margin-left:-28px}
+.cd.on .dk{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cd .lb{position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;font-size:11px;letter-spacing:.06em;background:#fff;border:1px solid var(--b);padding:4px 9px;opacity:0;transform:translateY(4px);transition:.3s;pointer-events:none}
+.cd:hover .lb,.cd:focus-visible .lb{opacity:1;transform:none}
+@media(max-width:600px){.cd .jk{width:66px;height:66px}.cd .dk{width:62px;height:62px;margin-left:-38px}.cd .dk::before{inset:19px}.cd:hover .dk,.cd.on .dk{margin-left:-20px}}
+@media(prefers-reduced-motion:reduce){.cd.on .dk{animation:none}}
 </style>
 </head>
 <body>
@@ -462,11 +481,19 @@ const tone=(f,t,d,ty)=>{if(!f)return;const o=ac.createOscillator(),g=ac.createGa
  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.14,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d*0.95);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
 const loop=()=>{const S=SONGS[song];let t=ac.currentTime+0.05,total=0;for(const[f,b]of S.n){tone(f,t,b*S.beat,S.type);tone(f/2,t,b*S.beat*0.9,'sine');t+=b*S.beat;total+=b*S.beat}
  timer=setTimeout(()=>{song=(song+1)%SONGS.length;$('#nm').textContent=SONGS[song].name;loop()},total*1000)};
-const bgm=$('#bgm');
-bgm.addEventListener('click',()=>{try{
- if(timer){clearTimeout(timer);timer=null;ac.close();ac=null;bgm.classList.remove('on');$('#pl').textContent='▶';bgm.setAttribute('aria-label','배경음악 재생');return}
- ac=new (window.AudioContext||window.webkitAudioContext)();loop();bgm.classList.add('on');$('#pl').textContent='❚❚';bgm.setAttribute('aria-label','배경음악 정지')}catch(e){$('#nm').textContent='재생 불가'}});
+const bgm=$('#bgm'),cd=$('#cd');
+const au=new Audio('bgm/bascal.mp3');au.loop=true;au.volume=.55;let useFile=null;
+const setUI=on=>{[bgm,cd].forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-label',on?'배경음악 정지':'배경음악 재생')});$('#pl').textContent=on?'❚❚':'▶';$('#cdl').textContent=on?'❚❚ 음악 끄기':'▶ 음악 켜기'};
+const synthOn=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();loop()};
+const synthOff=()=>{clearTimeout(timer);timer=null;if(ac)ac.close();ac=null};
+let playing=false;
+const toggle=async()=>{try{
+ if(playing){if(useFile)au.pause();else synthOff();playing=false;setUI(false);return}
+ if(useFile!==false){try{await au.play();useFile=true;$('#nm').textContent='BASCAL';playing=true;setUI(true);return}catch(e){useFile=false}}
+ synthOn();playing=true;setUI(true)}catch(e){$('#nm').textContent='재생 불가'}};
+bgm.addEventListener('click',toggle);cd.addEventListener('click',toggle);
 })();
 </script>
+<button class="cd" id="cd" aria-label="배경음악 재생" style="--art:url('표지/world_lunaria.webp')"><span class="jk" style="background-image:url('표지/world_lunaria.webp')"><b>BASCAL</b></span><span class="dk" aria-hidden="true"></span><span class="lb" id="cdl">▶ 음악 켜기</span></button>
 </body>
 </html>
