@@ -1,151 +1,882 @@
 [
  {
-  "t": "이 연",
-  "g": "동양풍",
-  "n": "77만+",
-  "d": "끊어내려 할수록 더 깊이 얽히는 인연. 바스칼의 이름을 알린 대표작.",
-  "k": [
-   "애증",
-   "운명"
-  ],
-  "img": "이 연.webp",
-  "v": 1796884424378
- },
- {
-  "t": "아르테온 발렌티스",
-  "g": "다크 판타지",
-  "n": "10.9만",
-  "d": "황실의 어둠 한가운데 선 남자.",
-  "k": [
-   "황실",
-   "집착"
-  ]
- },
- {
-  "t": "이 연 후속작",
-  "g": "동양풍",
-  "d": "「이 연」 그 이후의 이야기.",
-  "k": [
-   "후속작"
-  ],
-  "n": ""
- },
- {
-  "t": "처형식까지 D-50",
-  "g": "다크 판타지",
-  "d": "처형대 앞, 남은 시간 50일.",
-  "k": [
-   "처형대",
-   "후회"
-  ],
-  "n": ""
+  "t": "제레온 폰 아르젠",
+  "g": "캐릭터",
+  "n": "3.8만",
+  "m": 37745,
+  "d": "사랑하기에 그를 밀었고 그는 나를 미워했다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/e7dd499b-a047-48eb-a108-f25750850404_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6a9d1624b6553896ca18f3c3/detail",
+  "pub": "2026-09-06"
  },
  {
   "t": "카이로스 폰 그레인",
-  "g": "다크 판타지",
-  "d": "놓아주지 않는 남자.",
-  "k": [
-   "집착"
-  ],
-  "n": ""
+  "g": "캐릭터",
+  "n": "2.5만",
+  "m": 25331,
+  "d": "가장 사랑하던 남자가 나를 배신했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/438c8fa7-7775-4bbf-8e71-84349b6d8925_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afb0891adec3ae7155218c3/detail",
+  "pub": "2026-11-16"
  },
  {
-  "t": "에리온",
-  "g": "판타지",
-  "d": "너무 늦게 깨달은 마음.",
-  "k": [
-   "후회"
-  ],
-  "n": ""
+  "t": "하필 너랑",
+  "g": "캐릭터",
+  "n": "2.5만",
+  "m": 24779,
+  "d": "7년째 앙숙인 그 인간과, 싱크 99.9%가 떴다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/7e6d9b14-3a55-4930-96f9-fc6b034a3c9b_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b217cb333336f3cd6c1ee77/detail",
+  "pub": "2026-12-15"
  },
  {
-  "t": "운명의 이름 아래",
-  "g": "판타지",
-  "d": "이름에 묶인 운명.",
-  "k": [
-   "운명"
-  ],
-  "n": ""
+  "t": "루카스 폰 라이너",
+  "g": "캐릭터",
+  "n": "2.1만",
+  "m": 21312,
+  "d": "첫 날밤 나를 버리고 남편은 첫사랑에게 갔다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/fd55b6e5-cb9a-4d35-8dfe-475776425731_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0fb11ce6326ea460fa0698/detail",
+  "pub": "2026-12-02"
  },
  {
-  "t": "아무래도 내 남편이 눈치 챈 것 같다",
-  "g": "로맨스",
-  "d": "들키면 안 되는 비밀, 이미 들킨 것 같은 남편.",
-  "k": [
-   "계약결혼"
-  ],
-  "n": ""
+  "t": "알레산드로 모레티",
+  "g": "캐릭터",
+  "n": "1.7만",
+  "m": 17193,
+  "d": "널 어떻게 할까. 응? 자기야 대답해봐.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/30fe8940-f7d4-4ced-8358-a2df9f1115d3_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b19123238ead7e9b1f3a69c/detail",
+  "pub": "2026-12-09"
  },
  {
-  "t": "황실기사단",
-  "g": "판타지",
-  "d": "검과 충성, 그 사이의 마음.",
-  "k": [
-   "기사단"
-  ],
-  "n": ""
+  "t": "신계사관학교",
+  "g": "캐릭터",
+  "n": "1.4만",
+  "m": 13941,
+  "d": "최고신의 유일한 자식이, 찐따로 입학했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/8ea35a86-311b-423e-9e14-60980dbfc11e_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b228a2b994a468d82b3cc6b/detail",
+  "pub": "2026-12-16"
  },
  {
-  "t": "제레온 폰 아르젠",
-  "g": "판타지",
-  "d": "계약으로 시작된 관계.",
-  "k": [
-   "계약"
-  ],
-  "n": ""
- },
- {
-  "t": "아드리안 폰 디 에스텔",
-  "g": "판타지",
-  "d": "귀족가의 이야기.",
-  "k": [
-   "귀족"
-  ],
-  "n": ""
- },
- {
-  "t": "제우스",
-  "g": "인외",
-  "d": "신과 엮이는 이야기.",
-  "k": [
-   "신화"
-  ],
-  "n": ""
+  "t": "카이젤",
+  "g": "캐릭터",
+  "n": "1.3만",
+  "m": 12986,
+  "d": "쉬이.. 조용히 해야지. 이러다 부인에게 들키겠군.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/5545ed45-e6fa-4455-befd-430bb148d4e1_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac4a2bf1a115f282289e5de/detail",
+  "pub": "2026-10-06"
  },
  {
   "t": "레비아스",
-  "g": "인외",
-  "d": "인간이 아닌 것과의 관계.",
-  "k": [
-   "인외"
-  ],
-  "n": ""
+  "g": "캐릭터",
+  "n": "1.3만",
+  "m": 12979,
+  "d": "용궁에 재물로 버려졌는데 일단 아이부터 갖자고 합니다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/83341478-2ed2-479f-90bd-e99929b66428_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6a9e52f550776419a115ab4f/detail",
+  "pub": "2026-09-07"
  },
  {
-  "t": "히어로 사냥",
-  "g": "현대 판타지",
-  "d": "영웅을 사냥하는 쪽의 이야기.",
-  "k": [
-   "현판"
-  ],
-  "n": ""
+  "t": "아무래도 내 남편이 눈치 챈 것 같다",
+  "g": "캐릭터",
+  "n": "1.2만",
+  "m": 11664,
+  "d": "그가 쫓는 연쇄살인마가 나라는 걸",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/3472621a-8a38-43c4-91db-c12dbdc05e49_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0319d6f67519f18123fd23/detail",
+  "pub": "2026-11-23"
  },
  {
-  "t": "당신의 온도",
-  "g": "현대",
-  "d": "닿을 듯 말 듯한 온도.",
-  "k": [
-   "잔잔"
-  ],
-  "n": ""
+  "t": "제드릭 폰 에르벤",
+  "g": "캐릭터",
+  "n": "7,602",
+  "m": 7602,
+  "d": "전설의 드래곤인 줄도 모르고 황제가 나를 샀다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/a6689d83-0e83-49d7-8ef7-898f395b01c2_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b1d3a9ef6f7ade986a6f262/detail",
+  "pub": "2026-12-12"
+ },
+ {
+  "t": "결혼 첫날밤 남편은 첫사랑에게 갔다 S",
+  "g": "스토리",
+  "n": "7,005",
+  "m": 7005,
+  "d": "1년 뒤, 나는 남편의 원수와 무도회에 나타났다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/05f9f7ae-ca48-428e-bc11-54beaa5a1f86_w600.webp",
+  "url": "https://crack.wrtn.ai/detail/6b0ec30914e3f49bc816e10f",
+  "pub": "2026-12-01"
+ },
+ {
+  "t": "이시도르",
+  "g": "캐릭터",
+  "n": "5,777",
+  "m": 5777,
+  "d": "당신만을 신앙하는 미친 광신도에게 붙잡혔습니다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/18658c01-1804-4194-a940-b9fd0de69d3f_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac4c0e21cdcf51f6b498206/detail",
+  "pub": "2026-10-06"
+ },
+ {
+  "t": "이 헌",
+  "g": "캐릭터",
+  "n": "5,219",
+  "m": 5219,
+  "d": "언제까지 나 무시할 거야, 어?",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/9daec901-f6b8-4224-8254-457adac41d03_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac1e7d71a115f2822bc04e9/detail",
+  "pub": "2026-10-04"
+ },
+ {
+  "t": "로엔",
+  "g": "캐릭터",
+  "n": "5,135",
+  "m": 5135,
+  "d": "원작의 흑막 대공을 주워버렸다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/980b01a4-6319-4e45-abaf-e8f4380e49d8_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afcb68a1cf5119d3eecdf81/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "한서겸",
+  "g": "캐릭터",
+  "n": "5,082",
+  "m": 5082,
+  "d": "전 연인이 나를 망가트리려 본부장으로 왔다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/a16bb1c3-c277-43fd-ab8f-07ecbb4e81bf_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0e5d46c6a832a6f37ffd6c/detail",
+  "pub": "2026-12-01"
+ },
+ {
+  "t": "황후요 그건 모르겠고 파업하겠습니다",
+  "g": "캐릭터",
+  "n": "4,870",
+  "m": 4870,
+  "d": "허수아비 황후로 빙의해버렸다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/a05f9bcd-8b07-425c-94c1-7c009f304fa0_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b058de3af1deb02518f95b1/detail",
+  "pub": "2026-11-24"
+ },
+ {
+  "t": "깨어나 보니 약혼자가 유부남이 되어 있었다 S",
+  "g": "스토리",
+  "n": "4,707",
+  "m": 4707,
+  "d": "목숨 걸고 지킨 제국에, 내 자리는 없었다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/9fd19499-9db4-49aa-9ea9-fd8469c02cf2_w600.webp",
+  "url": "https://crack.wrtn.ai/detail/6b17a93aba7e6078d9417aa0",
+  "pub": "2026-12-08"
+ },
+ {
+  "t": "카시안 폰 레이덴",
+  "g": "캐릭터",
+  "n": "4,507",
+  "m": 4507,
+  "d": "무뚝뚝한 연애제로 츤데레 북부대공님",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/193bde00-de3b-4431-80ef-4b3da18ee253_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac22d2428ccf801064531bf/detail",
+  "pub": "2026-10-04"
+ },
+ {
+  "t": "미하일 제니스",
+  "g": "캐릭터",
+  "n": "4,270",
+  "m": 4270,
+  "d": "성녀를 벤 배신자라 불리는, 두 눈을 빼앗긴 성기사.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/4db79c91-7d40-4151-991c-b71f436448c2_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afedf63dea0e59e2a5acfd7/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "강묵",
+  "g": "캐릭터",
+  "n": "4,219",
+  "m": 4219,
+  "d": "15살 어린 당신 때문에 근심 앓는 떡대수 회장님",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/87337137-1818-45c2-986d-45f424960a61_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0e721ce294ac2d270e41b1/detail",
+  "pub": "2026-12-01"
+ },
+ {
+  "t": "이준서",
+  "g": "캐릭터",
+  "n": "4,176",
+  "m": 4176,
+  "d": "그만 사랑하냐고 물어봐. 너가 내 인생의 전부라고..",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/7c59f56e-1ce1-4079-ada3-f55a4b57135c_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac6556813a343183699fcfb/detail",
+  "pub": "2026-10-07"
  },
  {
   "t": "윤재혁",
-  "g": "현대",
-  "d": "현대 로맨스.",
-  "k": [
-   "현대"
-  ],
-  "n": ""
+  "g": "캐릭터",
+  "n": "4,105",
+  "m": 4105,
+  "d": "이혼 서류에 도장 찍은 날, 남편이 처음으로 울었다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/b4dd63ae-3aae-4fb5-a797-55cd4f1946ef_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b186fe38cc4c6f3cc44e05b/detail",
+  "pub": "2026-12-08"
+ },
+ {
+  "t": "라시드와 로웬",
+  "g": "캐릭터",
+  "n": "3,964",
+  "m": 3964,
+  "d": "사고뭉치 황태자 커플의 예절 교사가 된 당신",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/c6b404c7-5e93-40b4-95f3-c11699f95738_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b01c51a1a7e2782d1e3efb5/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "아드리안 폰 디 에스텔",
+  "g": "캐릭터",
+  "n": "3,676",
+  "m": 3676,
+  "d": "착각하지 마라. 내가 버린 건 가치 없는 선택지다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/af1355b6-c46c-4de7-8f53-a859a33fae48_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afb0055adec3ae7154c685c/detail",
+  "pub": "2026-11-16"
+ },
+ {
+  "t": "원수의 해츨링으로 태어났습니다",
+  "g": "캐릭터",
+  "n": "3,583",
+  "m": 3583,
+  "d": "전생의 원수, 드래곤로드의 아기가 되었다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/48b03a21-904f-4051-abfc-d4f3c4393fc4_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdd7a735ff3aaec9d949b6/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "황시우",
+  "g": "캐릭터",
+  "n": "3,363",
+  "m": 3363,
+  "d": "당신이 버렸던 노예가 회장이 되어 나타났다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/6602cf43-381a-4ef7-9835-4172b5b234ec_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac0f88299b0a8cd14678a12/detail",
+  "pub": "2026-10-03"
+ },
+ {
+  "t": "아셀 노르트하임",
+  "g": "캐릭터",
+  "n": "3,240",
+  "m": 3240,
+  "d": "닿는 것을 얼리는 북부대공, 단 한 사람만 예외다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/11190947-9996-4752-a4de-2d35a59b7780_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afedfdd0d6ba3036a767607/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "리안 델 에스텔라",
+  "g": "캐릭터",
+  "n": "2,630",
+  "m": 2630,
+  "d": "선생? 웃기지 마. 제 발로 나가게 해줄테니까",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/c133406d-25e6-44ed-8f2d-5748165be960_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdc45607eb0e6189801ad5/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "강태헌과 강이현",
+  "g": "캐릭터",
+  "n": "2,509",
+  "m": 2509,
+  "d": "결혼도 안 했는데 시아버님이 집착한다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/375d4472-7628-46fd-8286-60537609933a_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b058e8a3914d408c57bb8b4/detail",
+  "pub": "2026-11-24"
+ },
+ {
+  "t": "에드워드 하트윈",
+  "g": "캐릭터",
+  "n": "2,366",
+  "m": 2366,
+  "d": "폭군 군주에 빙의했는데, 기사단장이 날 죽이려 한다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/91e248be-0087-4720-b19b-6a9fde01a4ea_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0e4da10eac6f5693e8419d/detail",
+  "pub": "2026-12-01"
+ },
+ {
+  "t": "𝓗𝓮𝓵𝓵𝓸𝓲𝓶",
+  "g": "캐릭터",
+  "n": "2,294",
+  "m": 2294,
+  "d": "세계 최악의 교도소, 최고 위험 수감자 당신",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/2fb33319-f4c3-4707-a23c-4fd4dce18f10_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b01ef123cd252cc4691a8e5/detail",
+  "pub": "2026-11-22"
+ },
+ {
+  "t": "꼬리 유치원",
+  "g": "캐릭터",
+  "n": "2,201",
+  "m": 2201,
+  "d": "귀와 꼬리 달린 일곱 꼬마들, 오늘부터 난 담임 선생님",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/5cebbcca-0523-4a64-adb9-0d601d7f759c_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b015dff8b7ffdc8108c5a33/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "히태준 히다온",
+  "g": "캐릭터",
+  "n": "2,153",
+  "m": 2153,
+  "d": "아빠 다온이도 엄마 갖고싶어..",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/cce73445-abd2-4a82-93ff-f5aeef84a2f0_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b22561434ca100560ef2912/detail",
+  "pub": "2026-12-16"
+ },
+ {
+  "t": "악녀의 전담시녀로 빙의했다",
+  "g": "캐릭터",
+  "n": "2,051",
+  "m": 2051,
+  "d": "악녀님! 그러다가 제가 죽는다고요!",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/ccdbfc53-d670-4be1-bca1-8b0dad606672_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b1e6cfa52630c1e5056a356/detail",
+  "pub": "2026-12-13"
+ },
+ {
+  "t": "최악의 학부모와 결혼했습니다",
+  "g": "캐릭터",
+  "n": "2,016",
+  "m": 2016,
+  "d": "최악의 학부모였던 그 늑대와, 신혼 2주째",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/d11a6290-4e7e-4eb3-9ef2-708861598acb_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b2258e3674c750d838b5ecb/detail",
+  "pub": "2026-12-16"
+ },
+ {
+  "t": "테오도르 폰 벨하임",
+  "g": "캐릭터",
+  "n": "1,984",
+  "m": 1984,
+  "d": "계약 결혼이 끝나고 이혼했는데 전남편이 자꾸 집착한다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/dc11435b-6832-48d1-ab19-956aad39a4b3_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0e60a58b771df05760da2d/detail",
+  "pub": "2026-12-01"
+ },
+ {
+  "t": "아르테온 발렌티스",
+  "g": "캐릭터",
+  "n": "1,932",
+  "m": 1932,
+  "d": "원작에서 죽는 폭군 황제에게 간택당했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/077043c2-a0fa-4207-8a8d-b413e13ccd34_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdcc00ba170cd86469f1c1/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "디온 레이번",
+  "g": "캐릭터",
+  "n": "1,866",
+  "m": 1866,
+  "d": "스승님. 다시는 이 손을 놓지 않겠습니다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/c5378d3d-2e58-42e5-92d4-e31aa086dbb2_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0d97071fef0d1eafba3c43/detail",
+  "pub": "2026-11-30"
+ },
+ {
+  "t": "에드워드",
+  "g": "캐릭터",
+  "n": "1,844",
+  "m": 1844,
+  "d": "폭군이라고 소문난 왕에게 빙의해버렸다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/4d4bcb1e-4f06-47da-8593-b28d5f1316f3_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6ac7529e5d389313de2f8929/detail",
+  "pub": "2026-10-08"
+ },
+ {
+  "t": "히어로 사냥",
+  "g": "캐릭터",
+  "n": "1,807",
+  "m": 1807,
+  "d": "EX급 빌런인 나를 잡으러 히어로들이 왔다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/14f6bc3c-a388-4449-804f-482c5f232339_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdba3207eb0e618978aa56/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "서무겸",
+  "g": "캐릭터",
+  "n": "1,803",
+  "m": 1803,
+  "d": "당신에게만 다정한 전직 군인 아저씨",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/f6dc9156-9a00-4e78-a75e-c652c4a7aa29_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b058bdf7a201943ea930290/detail",
+  "pub": "2026-11-24"
+ },
+ {
+  "t": "황실기사단",
+  "g": "캐릭터",
+  "n": "1,772",
+  "m": 1772,
+  "d": "전설의 용병왕, 황실기사단 신입이 되다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/bdfceda7-89b2-4fa3-84e8-5fb10222e989_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b03181bf67519f18122ee83/detail",
+  "pub": "2026-11-24"
+ },
+ {
+  "t": "몰락한 귀족의 정령왕으로 살아남기",
+  "g": "캐릭터",
+  "n": "1,770",
+  "m": 1770,
+  "d": "이용 당할 것인가 갖고 놀 것인가.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/01d80b7e-1f6e-4bcb-8b07-78f1caa55efe_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0316d2416e3a89bf588ea9/detail",
+  "pub": "2026-11-24"
+ },
+ {
+  "t": "무림맹의 폐급으로 살아남기",
+  "g": "캐릭터",
+  "n": "1,700",
+  "m": 1700,
+  "d": "폐급이라 불리던 무림맹주의 막내로 빙의했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/edbfbdf5-ce33-4c2e-a82c-b23e4758327a_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0319677c502adf327ddd36/detail",
+  "pub": "2026-11-23"
+ },
+ {
+  "t": "빌 프처딘",
+  "g": "캐릭터",
+  "n": "1,675",
+  "m": 1675,
+  "d": "정말 결혼을 하실겁니까.. 주인님",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/09afb0fd-29db-4c13-886b-3b1789d2a044_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b1947fffc533def4e0414d8/detail",
+  "pub": "2026-12-09"
+ },
+ {
+  "t": "운명의 이름 아래",
+  "g": "캐릭터",
+  "n": "1,528",
+  "m": 1528,
+  "d": "언니는 정말 멍청해, 편지가 어디로 가는지도 모르잖아.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/9696390d-83a9-49f0-975c-142e441a24f5_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b01618402a1643b67e68eca/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "ABBISUL 어비썰",
+  "g": "캐릭터",
+  "n": "1,481",
+  "m": 1481,
+  "d": "모험가로, 혹은 마물로. 끝없는 미궁에서 살아남아라",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/736813d8-9a1c-4ef8-976b-68efcea3ab2d_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0d65b3ad306853460af36e/detail",
+  "pub": "2026-11-30"
+ },
+ {
+  "t": "리하엘",
+  "g": "캐릭터",
+  "n": "1,362",
+  "m": 1362,
+  "d": "괴물 공작님은 오늘도 내 생각으로 잠을 이루지 못 했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/c2510277-f662-4961-9cb0-c87492068a50_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afed68f8aeb859464685557/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "아스카르 펠릭스 하르덴",
+  "g": "캐릭터",
+  "n": "1,308",
+  "m": 1308,
+  "d": "나를 팔아 황제가 된 남자가 돌아왔다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/ba804dc1-f2ed-4f7c-8dd3-d386a771197e_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdc89507eb0e6189831b1e/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "四十九日",
+  "g": "캐릭터",
+  "n": "1,152",
+  "m": 1152,
+  "d": "7년 전 먼저 떠난 남편을 저승역에서 재회했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/6dc962d2-14e4-4d77-9960-fa5856a65a39_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b058e374f54b7256ef59e6f/detail",
+  "pub": "2026-11-24"
+ },
+ {
+  "t": "에단 레이븐",
+  "g": "캐릭터",
+  "n": "908",
+  "m": 908,
+  "d": "가장 소중했던 동생을 잃은 날로부터.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/b13785f6-3127-4c53-86bd-0937be91a9ef_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0173cf8b7ffdc8109836fe/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "처형식까지 D50",
+  "g": "캐릭터",
+  "n": "855",
+  "m": 855,
+  "d": "남편은 나의 사형집행관이다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/e57e349c-dbcf-40e9-9d3a-a655a8631b1f_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afb07fba8e0d4f340c0f24f/detail",
+  "pub": "2026-11-17"
+ },
+ {
+  "t": "제우스",
+  "g": "캐릭터",
+  "n": "711",
+  "m": 711,
+  "d": "내 애도 못 낳는 게 왕비라고",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/7c2fd3cf-2d82-4c76-b691-2008a939e193_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdd4779d9083d940ff66e5/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "가브리엘",
+  "g": "캐릭터",
+  "n": "669",
+  "m": 669,
+  "d": "내 날개를 꺾은 대천사가 무릎을 꿇었다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/8408e23b-6951-4f23-8190-574e31886de7_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b1e9033a68fe75019e62c0f/detail",
+  "pub": "2026-12-18"
+ },
+ {
+  "t": "이 연",
+  "g": "캐릭터",
+  "n": "575",
+  "m": 575,
+  "d": "당신이 죽고 나서야 후회하는 왕",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/92d2e1a1-38fd-4fad-b241-60da8be3caf9_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afaeaa579d974982df4237a/detail",
+  "pub": "2026-11-16"
+ },
+ {
+  "t": "로판에서 악녀로 살아남기",
+  "g": "캐릭터",
+  "n": "551",
+  "m": 551,
+  "d": "호감도가 0이 되면 죽는 악녀로 빙의했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/71444e0e-ec52-4cd2-9ace-2b970cb0a78e_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afdd5448450a3f10b763fc6/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "엘리시아",
+  "g": "캐릭터",
+  "n": "540",
+  "m": 540,
+  "d": "버림받은 성녀가 잊혀진 신인 당신을 불렀다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/7b43cc90-94da-4c40-b129-6b77d9355141_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b01c3114886910849059995/detail",
+  "pub": "2026-11-22"
+ },
+ {
+  "t": "다 컸어요",
+  "g": "캐릭터",
+  "n": "529",
+  "m": 529,
+  "d": "근데 아직도 당신에게만 애교쟁이네요.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/18d3b388-e70a-4507-9668-bc47d72814cd_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b226868d7b137fa12afd251/detail",
+  "pub": "2026-12-16"
+ },
+ {
+  "t": "로엔 비엔첸",
+  "g": "캐릭터",
+  "n": "497",
+  "m": 497,
+  "d": "그만… 귀 만지지 마. 나 북부대공이라고",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/e596a850-5e62-4bb2-bade-b566a5c821a4_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b238715280571aee2458820/detail",
+  "pub": "2026-12-17"
+ },
+ {
+  "t": "리시안 루나리스",
+  "g": "캐릭터",
+  "n": "471",
+  "m": 471,
+  "d": "병약한 2황자님은 나를 너무 좋아한다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/e50a7387-d06c-42a0-8b79-afa6c887ef5f_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b015d749868494e8eb87da4/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "메이드 카페",
+  "g": "캐릭터",
+  "n": "448",
+  "m": 448,
+  "d": "오늘 메뉴는 우유예요, 주인님. 모에모에 뀽",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/8c19ee30-d934-464c-b2dc-3d31a2c14b94_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b2179b00f6cb72b6b77918e/detail",
+  "pub": "2026-12-15"
+ },
+ {
+  "t": "에리온",
+  "g": "캐릭터",
+  "n": "448",
+  "m": 448,
+  "d": "당신에게 버림받은 신",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/970b4069-07a3-4c82-a91c-4f4a89884ca7_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afb0630d6ce407fb355a0a7/detail",
+  "pub": "2026-11-17"
+ },
+ {
+  "t": "당신의 온도",
+  "g": "캐릭터",
+  "n": "435",
+  "m": 435,
+  "d": "맛없다고 핀잔 주던 오너셰프 매일 밤 내 음식을 먹었다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/7a655c88-9344-4094-8849-cc25e9b62dfc_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afee0629434727c1e98ff32/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "백태건",
+  "g": "캐릭터",
+  "n": "370",
+  "m": 370,
+  "d": "극 안정형 순애파 오지콤 아저씨",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/4f98a569-3144-4eea-8049-5c5ae9b9f728_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0e6c4c5060edd4316f2098/detail",
+  "pub": "2026-12-01"
+ },
+ {
+  "t": "루시엔",
+  "g": "캐릭터",
+  "n": "341",
+  "m": 341,
+  "d": "버림받은 성녀인 당신에게, 침묵하던 신이 대답했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/f46dab54-8161-4506-8deb-60fd42fa14a6_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b01c353ad32fc844694aac3/detail",
+  "pub": "2026-11-22"
+ },
+ {
+  "t": "청운",
+  "g": "캐릭터",
+  "n": "341",
+  "m": 341,
+  "d": "기다렸냐고? 에이, 설마. …응, 좀 많이",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/2681f376-369b-449b-8071-852fb58e3835_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0171bedf016ca53363bb0f/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "최종보스로 빙의했습니다만",
+  "g": "캐릭터",
+  "n": "294",
+  "m": 294,
+  "d": "하필 주인공이 들이닥칠 때 빙의했습니다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/2dfd317a-2928-41de-b09d-bb5cb18e2d31_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b015e7e0d6ba3036a8e6596/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "이반 코타르프",
+  "g": "캐릭터",
+  "n": "258",
+  "m": 258,
+  "d": "인간을 하등 생물로 여기는 뱀파이어와 약혼했다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/2ad602d7-f03e-49c4-946a-f3c92278064b_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0172551a1e8a2671e3f259/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "북부대공 vs 남부대공",
+  "g": "캐릭터",
+  "n": "224",
+  "m": 224,
+  "d": "당신이 누구에게 웃는지 신경 쓰는 두 대공",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/998e433f-c057-4796-a808-5f93d43e75e1_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b0174b47c502adf32a001c0/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "후속작 이 연",
+  "g": "캐릭터",
+  "n": "211",
+  "m": 211,
+  "d": "이번생만큼 내가 너의 봄을 기다려주겠다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/93b321a4-43b5-4ea4-9335-7695cdb8d291_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afcb6f32a6d3eb205fd9b69/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "키워주세요",
+  "g": "캐릭터",
+  "n": "208",
+  "m": 208,
+  "d": "아기 사방신 네 마리의 보호자가 되었다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/665ff2c2-1b2b-40b6-b6cd-d338e109fd42_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b226be33455da95858d32dd/detail",
+  "pub": "2026-12-16"
+ },
+ {
+  "t": "흑색도시 안태현 S",
+  "g": "스토리",
+  "n": "176",
+  "m": 176,
+  "d": "[PART 1] 도망은 없습니다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/91a4fd37-59e1-41cc-909e-271c8348be08_w600.webp",
+  "url": "https://crack.wrtn.ai/detail/6b1fd38c56d906e026ef3456",
+  "pub": "2026-12-14"
+ },
+ {
+  "t": "은퇴한 마법사는 재취직합니다",
+  "g": "캐릭터",
+  "n": "169",
+  "m": 169,
+  "d": "9서클 대마법사, 마물 소굴 앞 식당에 재취직하다.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/edf0f955-9d78-4a14-8d1d-54eff5981fb4_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afede77416e3a89bf60b247/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "백이현",
+  "g": "캐릭터",
+  "n": "163",
+  "m": 163,
+  "d": "27년 만에 날 봐 준 세입자에게 들러붙은 귀신.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/d2e1e4c5-713d-438e-bacf-44405c35a37a_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afee1cc67fdaffdb786ff05/detail",
+  "pub": "2026-11-19"
+ },
+ {
+  "t": "병약한 2황자님은 나를 너무 좋아한다 S",
+  "g": "스토리",
+  "n": "154",
+  "m": 154,
+  "d": "버려진 2황자, 각성시킬지 흑화시킬지는 당신 손에있다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/4f651a32-a91d-47ad-b0e3-a5a9118ffc45_w600.webp",
+  "url": "https://crack.wrtn.ai/detail/6b10386daf2fbb143c62c1be",
+  "pub": "2026-12-03"
+ },
+ {
+  "t": "못생겼다고 차였는데",
+  "g": "캐릭터",
+  "n": "144",
+  "m": 144,
+  "d": "악마와 계약하고 가장 아름답게 변했다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/4d1a93ff-090e-4ece-9f83-9a98c31d6098_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6afcb7591368d524c92f990e/detail",
+  "pub": "2026-11-18"
+ },
+ {
+  "t": "7대 천사와 죽음의 천사",
+  "g": "캐릭터",
+  "n": "134",
+  "m": 134,
+  "d": "천계의 모두가 무서워하는 죽음의 천사, 당신",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/daa46de0-fd38-42bc-af78-d522449455b2_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b01c1dddf016ca533947bf1/detail",
+  "pub": "2026-11-21"
+ },
+ {
+  "t": "비젤",
+  "g": "캐릭터",
+  "n": "62",
+  "m": 62,
+  "d": "그때는, 우리가 열렬히 사랑하기를.",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/61e24bd6-247d-452e-a945-b3aaf33716c7_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b2649ca5e23a332e9ba213f/detail",
+  "pub": "2026-12-19"
+ },
+ {
+  "t": "세티온",
+  "g": "캐릭터",
+  "n": "39",
+  "m": 39,
+  "d": "3천 년 기다린 파라오가 우리 집에 눌러앉았다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/e989053e-ce56-4d00-b64e-e9f2330f5cd1_w600.webp",
+  "url": "https://crack.wrtn.ai/characters/6b1e7e2767fb6388298523a5/detail",
+  "pub": "2026-12-13"
+ },
+ {
+  "t": "피폐소설 아카데미의 조교로 빙의했다",
+  "g": "스토리",
+  "n": "",
+  "m": 0,
+  "d": "피폐 원작 남주 다섯, 제 담당 반입니다",
+  "k": [],
+  "img": "https://d394jeh9729epj.cloudfront.net/8uzuKNDJldu-KKKOV0tTQzdC/ba5c00b6-5843-4094-96a4-9b53acec62c3_w600.webp",
+  "url": "https://crack.wrtn.ai/detail/6b23c09bb7450a1e16886272",
+  "pub": "2026-12-18"
  }
 ]
