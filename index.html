@@ -190,49 +190,38 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 <style>
 .world{border-top:1px solid var(--b)}
 .world .in{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(5vw,18px)}
-.world h2{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:clamp(34px,4.4vw,50px);line-height:1;margin:12px 0 30px}
-.wmain{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--b);color:var(--w);transition:background .3s}
-.wmain:hover{background:#1d1a17}
-.wmain .l{padding:clamp(26px,5vw,56px)}
-.wmain .k{color:#8d8781}
-.wmain h3{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:clamp(32px,5vw,58px);line-height:1.05;margin:14px 0 6px}
-.wmain .en{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:15px;color:#8d8781;letter-spacing:.06em;margin:0 0 22px}
-.wmain p{margin:0;color:#cfc9c2;max-width:30em;font-family:"Pretendard Variable",Pretendard,sans-serif;line-height:1.8}
-.wmain .go{display:inline-block;margin-top:28px;font-size:13px;letter-spacing:.14em;border-bottom:1px solid var(--o);color:var(--o);padding-bottom:3px}
-.wmain .r{border-left:1px solid #2e2a27;display:grid;place-items:center;padding:30px;min-height:240px}
-.wmain .r svg{width:min(100%,260px);height:auto}
-.wmain:hover .r svg .orb{transform:rotate(30deg)}
-.wmain .r svg .orb{transform-origin:130px 130px;transition:transform 1.2s ease}
-.wsub{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--b);border-top:0}
-.wsub a{padding:20px clamp(18px,3vw,30px);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
-.wsub a+a{border-left:1px solid var(--b)}
-.wsub a:hover{background:var(--g3)}
-.wsub b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:18px}
-.wsub span{font-size:12px;color:var(--g1);letter-spacing:.1em}
-@media(max-width:700px){.wmain{grid-template-columns:minmax(0,1fr)}.wmain .r{border-left:0;border-top:1px solid #2e2a27;min-height:180px}.wsub{grid-template-columns:minmax(0,1fr)}.wsub a+a{border-left:0;border-top:1px solid var(--b)}}
+.world .wh{text-align:center;margin-bottom:clamp(30px,4vw,48px)}
+.world .wh .en{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;letter-spacing:.08em;color:var(--g1)}
+.world .wh h2{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);margin:6px 0 14px}
+.world .wh p{margin:0;font-size:14px;color:var(--g1)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.blk{position:relative;display:block;overflow:hidden;background:#1a1816;aspect-ratio:4/5}
+.blk img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:transform 1s ease}
+.blk:hover img{transform:scale(1.03)}
+.blk .t{position:absolute;left:0;right:0;bottom:0;padding:28px;text-align:center;color:#fff}
+.blk .t span.e{font-size:11px;letter-spacing:.3em;opacity:.85}
+.blk .t h3{font-weight:600;font-size:clamp(20px,2.2vw,28px);margin:8px 0 10px}
+.blk .t p{font-size:13px;opacity:.9;margin:0 0 18px}
+.blk .bt{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #fff;background:rgba(17,17,17,.35);color:#fff;font-size:13px;transition:background .25s,color .25s}
+.blk .bt::before,.blk .bt::after{content:"·"}
+.blk:hover .bt{background:#fff;color:#111}
+.world .all{text-align:center;margin-top:30px}
+.world .all a{font-size:13px;letter-spacing:.12em;border-bottom:1px solid var(--b);padding-bottom:3px}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <section class="world" id="world">
   <div class="in">
-    <div class="k"><span class="sn">02</span>WORLD</div>
-    <h2>세계관</h2>
-    <a class="wmain rv" href="https://bascal-cloud.github.io/edd/fn/" target="_blank" rel="noopener">
-      <div class="l">
-        <div class="k">THE CHRONICLE OF ETHERIA</div>
-        <h3>에테리아 전기</h3>
-        <p class="en">The Chronicle of Etheria</p>
-        <p>바스칼의 판타지 작품들이 숨 쉬는 대륙. 태양의 제국과 달의 제국, 그 사이에서 엇갈리는 이야기들을 만나보세요.</p>
-        <span class="go">세계관 사이트 열기 ↗</span>
-      </div>
-      <div class="r" aria-hidden="true">
-        <svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="118" fill="none" stroke="#3a3531"/><circle cx="130" cy="130" r="84" fill="none" stroke="#3a3531"/>
-          <g class="orb"><circle cx="130" cy="12" r="10" fill="#ff7a1a"/><circle cx="130" cy="248" r="8" fill="#fbfaf8"/><circle cx="130" cy="248" r="8" fill="none"/><circle cx="135" cy="245" r="7" fill="#111"/></g>
-          <path d="M130 70l10 50 50 10-50 10-10 50-10-50-50-10 50-10z" fill="#fbfaf8"/></svg>
-      </div>
-    </a>
-    <div class="wsub rv">
-      <a href="https://bascal-cloud.github.io/edd/fn/helios.html" target="_blank" rel="noopener"><div><span>EMPIRE I</span><br><b>헬리오스 제국</b></div><span>↗</span></a>
-      <a href="https://bascal-cloud.github.io/edd/fn/lunaria.html" target="_blank" rel="noopener"><div><span>EMPIRE II</span><br><b>루나리아 제국</b></div><span>↗</span></a>
+    <div class="wh rv">
+      <span class="en">The Chronicle of Etheria</span>
+      <h2>바스칼의 세계</h2>
+      <p>태양의 제국과 달의 제국, 그 사이에서 엇갈리는 이야기들.</p>
     </div>
+    <div class="duo rv">
+      <a class="blk" href="https://bascal-cloud.github.io/edd/fn/helios.html" target="_blank" rel="noopener"><img id="w1" alt="헬리오스 제국"><div class="t"><span class="e">EMPIRE I</span><h3>헬리오스 제국</h3><p>태양 아래 가장 차가운 궁정</p><span class="bt">둘러보기</span></div></a>
+      <a class="blk" href="https://bascal-cloud.github.io/edd/fn/lunaria.html" target="_blank" rel="noopener"><img id="w2" alt="루나리아 제국"><div class="t"><span class="e">EMPIRE II</span><h3>루나리아 제국</h3><p>달빛 아래 숨겨진 별궁</p><span class="bt">둘러보기</span></div></a>
+    </div>
+    <div class="all"><a href="https://bascal-cloud.github.io/edd/fn/" target="_blank" rel="noopener">에테리아 전기 전체 보기 ↗</a></div>
   </div>
 </section>
 
@@ -419,6 +408,8 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
  if(id==='rm'){const w=W[cur];URL.revokeObjectURL(mem[w.t]);delete mem[w.t];dbDel(w.t);fillAll();open(cur)}});
 addEventListener('keydown',e=>{if(!dlg.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
+{const p=n=>W.find(w=>w.t===n),u=w=>!w||!w.img?'':/^https?:/.test(w.img)?w.img:'표지/'+encodeURIComponent(w.img)+(w.v?'?v='+w.v:'');
+ const x=p('카이로스 폰 그레인'),y=p('병약한 2황자님은 나를 너무 좋아한다 S')||p('리시안 루나리스');if(x)document.getElementById('w1').src=u(x);if(y)document.getElementById('w2').src=u(y)}
 renderW();fillAll();dbOpen().then(dbAll).then(fillAll);
 
 /* ── 방명록 (Supabase) ──
