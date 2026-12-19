@@ -198,15 +198,19 @@ html[data-t="L"] .gbf{color:#fff}
 </section>
 <section class="gb" id="guest">
   <div class="in">
-    <div class="k"><span class="sn">01</span>GUEST BOOK</div>
-    <h2>방명록</h2>
-    <form id="gf">
-      <input id="gn" maxlength="20" placeholder="이름" required aria-label="이름">
-      <textarea id="gm" maxlength="300" rows="1" placeholder="한마디 남기기" required aria-label="내용"></textarea>
-      <button>남기기</button>
-    </form>
-    <div id="glist"></div>
-    
+    <div class="gh">
+      <span class="en">Guest Book</span>
+      <h2>방명록</h2>
+      <p>작품을 즐기신 이야기, 한 줄이면 충분해요.</p>
+    </div>
+    <div class="gwrap">
+      <form id="gf" class="gform">
+        <label>이름<input id="gn" maxlength="20" placeholder="이름을 남겨주세요" required></label>
+        <label>한마디<textarea id="gm" maxlength="300" rows="4" placeholder="바스칼에게 하고 싶은 말" required></textarea></label>
+        <button>남기기 <span aria-hidden="true">✦</span></button>
+      </form>
+      <div id="glist"></div>
+    </div>
   </div>
 </section>
 
@@ -333,6 +337,35 @@ html[data-t="L"] .gbf{color:#fff}
 @media(max-width:600px){.ent{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--b);color:var(--mu);padding:26px max(5vw,18px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.12em}
 footer b{color:var(--o);font-weight:400}
+
+/* 방명록 v2 */
+.gb{border-top:0;background:var(--g3);position:relative}
+.gb::before,.gb::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(1100px,90%);height:1px;background:linear-gradient(90deg,transparent,var(--o),transparent);opacity:.55}
+.gb::before{top:0}.gb::after{bottom:0}
+.gb .in{max-width:1100px;margin:0 auto;padding:clamp(48px,7vw,84px) max(5vw,18px)}
+.gb .gh{text-align:center;margin-bottom:clamp(26px,4vw,40px)}
+.gb .gh .en{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;letter-spacing:.08em;color:var(--o)}
+.gb .gh h2{font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:4px 0 10px}
+.gb .gh p{margin:0;font-size:14px;color:var(--g1)}
+.gwrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,34px);align-items:start}
+@media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}}
+.gb form.gform{display:flex;flex-direction:column;gap:16px;border:1px solid var(--g2);background:var(--w);padding:clamp(18px,2.4vw,26px);position:relative}
+.gform::before{content:"";position:absolute;inset:5px;border:1px solid var(--g2);pointer-events:none}
+.gform label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.2em;color:var(--o);position:relative}
+.gb .gform input,.gb .gform textarea{border:0;border-bottom:1px solid var(--g2);background:transparent;padding:8px 2px;min-height:44px;font-size:15px;letter-spacing:0;color:var(--b);resize:none}
+.gb .gform input:focus,.gb .gform textarea:focus{outline:none;background:transparent;border-bottom-color:var(--o)}
+.gb .gform button{position:relative;align-self:stretch;min-height:46px;background:var(--o);color:var(--w);border:0;font-size:13px;font-weight:600;letter-spacing:.16em;cursor:pointer;transition:filter .25s}
+.gb .gform button:hover{background:var(--o);filter:brightness(1.1)}
+html[data-t="L"] .gb .gform button{color:#fff}
+#glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:380px;overflow-y:auto;padding-right:4px;align-content:start}
+@media(max-width:600px){#glist{grid-template-columns:minmax(0,1fr)}}
+.gcard{position:relative;border:1px solid var(--g2);background:var(--w);padding:20px 18px 14px;display:flex;flex-direction:column;gap:12px;min-height:120px}
+.gcard::before{content:"“";position:absolute;top:4px;left:12px;font-family:"Cormorant Garamond",serif;font-size:42px;line-height:1;color:var(--o);opacity:.6}
+.gcard p{margin:10px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.gcard .sig{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:10px;border-top:1px solid var(--g2);font-size:13px}
+.gcard .sig b{font-weight:600}.gcard .sig b::before{content:"— ";color:var(--o)}
+.gcard .sig small{font-size:11px;color:var(--g1);letter-spacing:.06em}
+#glist .note{grid-column:1/-1;text-align:center;color:var(--g1);border:1px dashed var(--g2);padding:28px}
 </style>
 
 </main>
@@ -465,7 +498,7 @@ const live=!!(SB_URL&&SB_KEY);
 const H={apikey:SB_KEY,'Content-Type':'application/json'};
 const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'':(d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'))};
 let gb=[];
-const renderG=msg=>{$('#glist').innerHTML=msg?`<p class="note" style="margin:16px 0 0">${esc(msg)}</p>`:gb.length?gb.map((g,i)=>`<div class="ent"><div class="who">${esc(g.name)}<small>${esc(fmt(g.created_at))}${live?'':` · <button class="del" data-i="${i}">삭제</button>`}</small></div><p>${esc(g.message)}</p></div>`).join(''):'<p class="note" style="margin:16px 0 0">첫 방명록을 남겨주세요.</p>'};
+const renderG=msg=>{$('#glist').innerHTML=msg?`<p class="note">${esc(msg)}</p>`:gb.length?gb.map((g,i)=>`<article class="gcard"><p>${esc(g.message)}</p><div class="sig"><b>${esc(g.name)}</b><small>${esc(fmt(g.created_at))}${live?'':` · <button class="del" data-i="${i}">삭제</button>`}</small></div></article>`).join(''):'<p class="note">첫 방명록을 남겨주세요.</p>'};
 const loadG=async()=>{
  if(!live){gb=st.get('guest2',[]);renderG();return}
  renderG('불러오는 중…');
