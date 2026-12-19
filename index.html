@@ -196,10 +196,10 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .world .wh p{margin:0;font-size:14px;color:var(--g1)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
-.blk{position:relative;display:block;overflow:hidden;background:#1a1816;aspect-ratio:4/5}
-.blk img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:transform 1s ease}
+.blk{position:relative;display:block;overflow:hidden;background:#1a1816;aspect-ratio:4/3}
+.blk img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:transform 1s ease}
 .blk:hover img{transform:scale(1.03)}
-.blk .t{position:absolute;left:0;right:0;bottom:0;padding:28px;text-align:center;color:#fff}
+.blk .t{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 28px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45))}
 .blk .t span.e{font-size:11px;letter-spacing:.3em;opacity:.85}
 .blk .t h3{font-weight:600;font-size:clamp(20px,2.2vw,28px);margin:8px 0 10px}
 .blk .t p{font-size:13px;opacity:.9;margin:0 0 18px}
@@ -218,8 +218,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
       <p>태양의 제국과 달의 제국, 그 사이에서 엇갈리는 이야기들.</p>
     </div>
     <div class="duo rv">
-      <a class="blk" href="https://bascal-cloud.github.io/edd/fn/helios.html" target="_blank" rel="noopener"><img id="w1" alt="헬리오스 제국"><div class="t"><span class="e">EMPIRE I</span><h3>헬리오스 제국</h3><p>태양 아래 가장 차가운 궁정</p><span class="bt">둘러보기</span></div></a>
-      <a class="blk" href="https://bascal-cloud.github.io/edd/fn/lunaria.html" target="_blank" rel="noopener"><img id="w2" alt="루나리아 제국"><div class="t"><span class="e">EMPIRE II</span><h3>루나리아 제국</h3><p>달빛 아래 숨겨진 별궁</p><span class="bt">둘러보기</span></div></a>
+      <a class="blk" href="https://bascal-cloud.github.io/edd/fn/helios.html" target="_blank" rel="noopener"><img id="w1" alt="헬리오스 제국" style="object-position:35% 50%"><div class="t"><span class="e">EMPIRE I</span><h3>헬리오스 제국</h3><p>태양 아래 가장 차가운 궁정</p><span class="bt">둘러보기</span></div></a>
+      <a class="blk" href="https://bascal-cloud.github.io/edd/fn/lunaria.html" target="_blank" rel="noopener"><img id="w2" alt="루나리아 제국" style="object-position:40% 50%"><div class="t"><span class="e">EMPIRE II</span><h3>루나리아 제국</h3><p>달빛 아래 숨겨진 별궁</p><span class="bt">둘러보기</span></div></a>
     </div>
     <div class="all"><a href="https://bascal-cloud.github.io/edd/fn/" target="_blank" rel="noopener">에테리아 전기 전체 보기 ↗</a></div>
   </div>
@@ -408,8 +408,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
  if(id==='rm'){const w=W[cur];URL.revokeObjectURL(mem[w.t]);delete mem[w.t];dbDel(w.t);fillAll();open(cur)}});
 addEventListener('keydown',e=>{if(!dlg.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
-{const p=n=>W.find(w=>w.t===n),u=w=>!w||!w.img?'':/^https?:/.test(w.img)?w.img:'표지/'+encodeURIComponent(w.img)+(w.v?'?v='+w.v:'');
- const x=p('카이로스 폰 그레인'),y=p('리시안 루나리스');if(x)document.getElementById('w1').src=u(x);if(y)document.getElementById('w2').src=u(y)}
+{document.getElementById('w1').src='표지/world_helios.webp';document.getElementById('w2').src='표지/world_lunaria.webp'}
 renderW();fillAll();dbOpen().then(dbAll).then(fillAll);
 
 /* ── 방명록 (Supabase) ──
