@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>try{var t=new URLSearchParams(location.search).get("t")||"";if(t)document.documentElement.dataset.t=t}catch(e){}</script>
+<script>try{var t=new URLSearchParams(location.search).get("t");if(!t){try{t=localStorage.getItem("bascal-theme")}catch(e){}}document.documentElement.dataset.t=t||"4"}catch(e){document.documentElement.dataset.t="4"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>바스칼 포트폴리오</title>
@@ -19,6 +19,14 @@
 html[data-t="1"]{--w:#fcfaf5;--b:#2a221c;--g1:#7a6d5f;--g2:#e6dccb;--g3:#f4eee2;--o:#a8823e;--d:#1f1813;--mu:#b5a387;--dl:#3a2e24}
 /* 테마 2: 버건디 · 골드 */
 html[data-t="2"]{--w:#fffdf9;--b:#2b1519;--g1:#7c6366;--g2:#eadbd6;--g3:#f7efea;--o:#8c2a36;--d:#2a1015;--mu:#c9a46a;--dl:#47202a}
+/* 밝은 테마: 화이트 · 앤틱 골드 */
+html[data-t="L"]{--w:#ffffff;--b:#1c1712;--g1:#6f665c;--g2:#e6e0d6;--g3:#f6f3ee;--o:#a8823e;--d:#14100c;--mu:#b5a387;--dl:#3a2e24}
+html[data-t="L"] .play:hover{color:#fff}
+body,.bar{transition:background-color .4s,color .4s}
+.thm{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 2px;font-size:12px;letter-spacing:.08em;color:var(--g1);background:none;border:0;cursor:pointer}
+.thm i{width:14px;height:14px;border:1px solid currentColor;border-radius:50%!important;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.thm:hover{color:var(--o)}
+@media(max-width:720px){.thm span{display:none}}
 /* 테마 4: 블랙 · 앤틱 골드 */
 html[data-t="4"]{--w:#0d0b0c;--b:#ece3d3;--g1:#bcb09e;--g2:#2c2621;--g3:#171310;--o:#c9a45c;--d:#060505;--mu:#8f826e;--dl:#2c2621;color-scheme:dark}
 html[data-t="4"] .hero,html[data-t="4"] .intro2,html[data-t="4"] #intro .w{color:var(--b)}
@@ -111,6 +119,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 <header class="bar">
   <a class="logo" href="#top">BASC<span>A</span>L</a>
   <nav class="nav" aria-label="바로가기"><a href="#works">WORKS</a><a href="#world">WORLD</a><a href="#guest">GUEST BOOK</a></nav>
+  <button class="thm" id="thm" type="button"><i aria-hidden="true"></i><span id="thmT"></span></button>
   <button class="bgm" id="bgm" aria-label="배경음악 재생"><span class="dot" id="pl">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm" id="nm">Ballroom Serenade</span></button>
 </header>
 
@@ -500,5 +509,8 @@ bgm.addEventListener('click',toggle);cd.addEventListener('click',toggle);
 })();
 </script>
 <button class="cd" id="cd" aria-label="배경음악 재생" style="--art:url('표지/world_lunaria.webp')"><span class="jk" style="background-image:url('표지/world_lunaria.webp')"><b>BASCAL</b></span><span class="dk" aria-hidden="true"></span><span class="lb" id="cdl">▶ 음악 켜기</span></button>
+<script>(()=>{const h=document.documentElement,b=document.getElementById('thm'),tx=document.getElementById('thmT');
+const ui=()=>{const dark=h.dataset.t!=='L';tx.textContent=dark?'밝은 테마':'어두운 테마';b.setAttribute('aria-label',dark?'밝은 테마로 바꾸기':'어두운 테마로 바꾸기')};
+b.addEventListener('click',()=>{h.dataset.t=h.dataset.t==='L'?'4':'L';try{localStorage.setItem('bascal-theme',h.dataset.t)}catch(e){}ui()});ui()})();</script>
 </body>
 </html>
