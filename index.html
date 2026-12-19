@@ -102,6 +102,10 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .thumbs button.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--o);animation:dt 5s linear forwards}
 @keyframes dt{from{width:0}to{width:100%}}
 
+.intro2{background:#0c0b0b;color:var(--w)}
+.intro2 .in{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,44px) max(5vw,18px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.intro2 .who b{display:block;font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:.18em;line-height:1}
+.intro2 .who span{display:block;margin-top:10px;font-size:13px;color:#8d8781}
 /* 글자형 첫 화면 (사진 없음) */
 .hero.txt .bg,.hero.txt .shade{display:none}
 .hero.txt{background:#0c0b0b;height:auto;min-height:0}
@@ -119,25 +123,13 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:30;
 .hero.txt .thumbs button.on::after{top:-1px;bottom:auto;height:2px}
 @media(max-width:760px){.hero{height:auto;min-height:640px}.hero .bg .main{width:100%;height:62%;object-position:center 20%}.hero .shade{background:linear-gradient(0deg,#0c0b0b 38%,rgba(12,11,11,.4) 70%,rgba(12,11,11,.1))}.thumbs button:nth-child(n+6){display:none}}
 </style>
-<section class="hero txt" id="hero">
-  <div class="bg" id="hbg"></div>
-  <div class="shade"></div>
+<section class="intro2" id="hero">
   <div class="in">
-    <div class="k">BASCAL · 어두운 숲의 남자들</div>
-    <div class="fade" id="hTxt">
-      <div class="cnt" id="hCnt">01 / 08</div>
-      <p class="quote" id="hQ"></p>
-      <h1 id="hT"></h1>
-      <p class="lead" id="hD"></p>
-    </div>
-    <div class="acts"><a class="go" id="hP" href="#" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a><button class="more" id="hM" data-open="0">작품 소개</button></div>
-    <div class="foot">
-      <div class="nums">
-        <div><strong id="nW">80</strong><span>WORKS</span></div>
-        <div><strong id="nC">31만+</strong><span>CRACK CHATS</span></div>
-        <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
-      </div>
-      <div class="thumbs" id="hTh" aria-label="대표작 고르기"></div>
+    <div class="who"><b>BASCAL</b><span>어두운 숲의 남자들 · 크랙 전속 작가</span></div>
+    <div class="nums">
+      <div><strong id="nW">80</strong><span>WORKS</span></div>
+      <div><strong id="nC">31만+</strong><span>CRACK CHATS</span></div>
+      <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
     </div>
   </div>
 </section>
@@ -462,21 +454,6 @@ loadG();
 /* ── 움직임 ── */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#intro');setTimeout(()=>intro.classList.add('out'),RM?0:1100);
-/* ── 첫 화면 풀배경 슬라이드 ── */
-{const T=[...W.map((w,i)=>[w,i])].sort((a,b)=>(b[0].m||0)-(a[0].m||0)).slice(0,8);
- const srcOf=w=>(w.img&&/^https?:/.test(w.img))?w.img:'표지/'+encodeURIComponent(w.img||w.t+'.webp');
- const bg=$('#hbg'),th=$('#hTh');let k=0,tm=null;
- bg.innerHTML=T.map(([w])=>`<div class="sl"><img class="blur" src="${esc(srcOf(w))}" alt=""><img class="main" src="${esc(srcOf(w))}" alt=""></div>`).join('');
- th.innerHTML=T.map(([w],j)=>`<button aria-label="${esc(w.t)}" data-k="${j}" data-n="${String(j+1).padStart(2,'0')}"><img src="${esc(srcOf(w))}" alt="">${$('#hero').classList.contains('txt')?esc(w.t):''}</button>`).join('');
- const sl=[...bg.children],tb=[...th.children];
- const show=(first)=>{const [w,i]=T[k];sl.forEach((e,j)=>e.classList.toggle('on',j===k));
-  tb.forEach((e,j)=>{e.classList.remove('on');if(j===k){void e.offsetWidth;e.classList.add('on')}});
-  const tx=$('#hTxt');const put=()=>{$('#hCnt').textContent=String(k+1).padStart(2,'0')+' / '+String(T.length).padStart(2,'0')+'  ·  '+w.g;$('#hT').textContent='— '+w.t;$('#hD').textContent=w.d;{const q=w.d.trim().replace(/[.。]+$/,'');$('#hQ').innerHTML=esc(q)+'<em>.</em>'};tx.classList.remove('out')};
-  if(first)put();else{tx.classList.add('out');setTimeout(put,420)}
-  $('#hM').dataset.open=i;const p=$('#hP');if(w.url){p.href=w.url;p.style.display=''}else p.style.display='none'};
- const go=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>{k=(k+1)%T.length;show()},5000)};
- th.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;k=+b.dataset.k;show();go()});
- show(true);go();}
 {const tot=W.reduce((a,w)=>a+(w.m||0),0);$('#nW').textContent=W.length;if(tot)$('#nC').textContent=(Math.floor(tot/1e4))+'만+';}
 const tk=W.map(w=>`<span>${esc(w.t)}</span>`).join('');$('#tick').innerHTML=tk+tk;
 const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
