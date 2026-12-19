@@ -409,7 +409,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 addEventListener('keydown',e=>{if(!dlg.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
 {const p=n=>W.find(w=>w.t===n),u=w=>!w||!w.img?'':/^https?:/.test(w.img)?w.img:'표지/'+encodeURIComponent(w.img)+(w.v?'?v='+w.v:'');
- const x=p('카이로스 폰 그레인'),y=p('병약한 2황자님은 나를 너무 좋아한다 S')||p('리시안 루나리스');if(x)document.getElementById('w1').src=u(x);if(y)document.getElementById('w2').src=u(y)}
+ const x=p('카이로스 폰 그레인'),y=p('리시안 루나리스');if(x)document.getElementById('w1').src=u(x);if(y)document.getElementById('w2').src=u(y)}
 renderW();fillAll();dbOpen().then(dbAll).then(fillAll);
 
 /* ── 방명록 (Supabase) ──
