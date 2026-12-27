@@ -191,7 +191,7 @@ html[data-t="L"] .gbf{color:#fff}
   <div class="in">
     <div class="who"><b>BASCAL</b><span>바스칼 · 크랙 전속 작가</span></div>
     <div class="nums">
-      <div><strong id="nW">80</strong><span>WORKS</span></div>
+      <div><strong id="nW">86</strong><span>WORKS</span></div>
       <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
       <div class="vis"><strong id="vT">–</strong><span>TODAY</span></div>
       <div class="vis"><strong id="vA">–</strong><span>TOTAL</span></div>
@@ -226,6 +226,15 @@ html[data-t="L"] .gbf{color:#fff}
 .ctl button[aria-pressed=true]{color:var(--b)}
 .ctl button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--o)}
 .ctl .sep{width:1px;height:14px;background:var(--g2)}
+.gnr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.gnr button{min-height:44px;padding:0 16px;border:1px solid var(--g2);font-size:14px;color:var(--g1);transition:border-color .2s,color .2s,background .2s}
+.gnr button small{font-size:11px;margin-left:6px;opacity:.75}
+.gnr button:hover{border-color:var(--b);color:var(--b)}
+.gnr button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--w)}
+.gs{grid-column:1/-1;font-weight:700;font-size:20px;margin:0 0 -26px}
+.gs small{font-weight:400;font-size:13px;color:var(--g1);margin-left:8px}
+.gs~.gs{margin-top:20px}
+.none{grid-column:1/-1;color:var(--g1);font-size:14px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 22px;border-top:1px solid var(--b);padding-top:30px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}}
@@ -265,6 +274,7 @@ html[data-t="L"] .gbf{color:#fff}
     <div><div class="k"><span class="sn">02</span>SELECTED WORKS</div><h2>작품 <small id="cnt"></small></h2></div>
     <div class="ctl" id="ctl"></div>
   </div>
+  <div class="gnr" id="gnr" role="group" aria-label="장르"></div>
   <div class="grid" id="grid"></div>
   <p class="note">작품을 누르면 소개를 볼 수 있고, 플레이 버튼을 누르면 크랙에서 바로 대화할 수 있어요.</p>
 </section>
@@ -502,28 +512,35 @@ const EDIT=!/github\.io$/.test(location.hostname);
 
 
 /* ── 작품 목록 ── */
-const genres=[...new Set(W.map(w=>w.g))].sort((a,b)=>a==='캐릭터'?-1:b==='캐릭터'?1:0);
+const CATS=['로판','회귀·빙의','현대','동양풍','판타지·인외','가족·힐링','BL'].filter(c=>W.some(w=>(w.c||[]).includes(c)));
+const TYPES=['스토리','캐릭터'];
 const tn=w=>w.n?parseFloat(w.n)*(w.n.includes('만')?1e4:1):0;
-let gen=st.get('gen',genres[0]),sort=st.get('sort','talk');if(!['talk','new','abc'].includes(sort))sort='talk';if(!genres.includes(gen))gen=genres[0];
-const renderW=()=>{
- $('#ctl').innerHTML=genres.map(g=>`<button data-g="${esc(g)}" aria-pressed="${g===gen}">${esc(g)}</button>`).join('')+'<span class="sep"></span>'+
-  [['talk','인기순'],['new','최신순'],['abc','가나다순']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sort}">${l}</button>`).join('');
- let L=W.map((w,i)=>[w,i]).filter(([w])=>w.g===gen);
- if(sort==='talk')L.sort((a,b)=>(b[0].m||tn(b[0]))-(a[0].m||tn(a[0])));
- if(sort==='new')L.sort((a,b)=>(b[0].pub||'').localeCompare(a[0].pub||''));
- if(sort==='abc')L.sort((a,b)=>a[0].t.localeCompare(b[0].t,'ko'));
- $('#cnt').textContent=L.length+'점';
- $('#grid').innerHTML=L.map(([w,i])=>`<div class="itw rv"><button class="it" data-open="${i}" aria-label="${esc(w.t)} 자세히 보기">
+let cat=st.get('cat','전체'),typ=st.get('typ','전체'),sort=st.get('sort','talk');
+if(!['talk','new','abc'].includes(sort))sort='talk';if(!CATS.includes(cat))cat='전체';if(!TYPES.includes(typ))typ='전체';
+const inCat=(w,c)=>c==='전체'||(w.c||[]).includes(c);
+const card=([w,i])=>`<div class="itw rv"><button class="it" data-open="${i}" aria-label="${esc(w.t)} 자세히 보기">
   <div class="phw"><div class="ph${w.g==='캐릭터'?' sq':''}" data-img="${i}"></div>${(w.m||0)>=10000?'<span class="hot">인기</span>':''}</div>
   <div class="no">No.${String(i+1).padStart(2,'0')} — ${esc(w.g)}</div>
   <div class="tt">${esc(w.t)}</div>
   <div class="lg">${esc(w.d)}</div>
   ${w.k&&w.k.length?`<div class="tg">${esc(w.k.map(x=>'#'+x).join('  '))}</div>`:''}
-  <div class="st"><span>크랙 · ${esc(w.g)}</span></div></button>
-  ${w.url?`<a class="play" href="${esc(w.url)}" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a>`:''}</div>`).join('');
+  <div class="st"><span>${esc((w.c||[]).join(' / ')||'크랙 · '+w.g)}</span></div></button>
+  ${w.url?`<a class="play" href="${esc(w.url)}" target="_blank" rel="noopener">크랙에서 플레이 <span aria-hidden="true">↗</span></a>`:''}</div>`;
+const renderW=()=>{
+ $('#gnr').innerHTML=['전체',...CATS].map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<small>${W.filter(w=>inCat(w,c)).length}</small></button>`).join('');
+ $('#ctl').innerHTML=['전체',...TYPES].map(g=>`<button data-g="${esc(g)}" aria-pressed="${g===typ}">${esc(g)}</button>`).join('')+'<span class="sep"></span>'+
+  [['talk','인기순'],['new','최신순'],['abc','가나다순']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sort}">${l}</button>`).join('');
+ let L=W.map((w,i)=>[w,i]).filter(([w])=>inCat(w,cat)&&(typ==='전체'||w.g===typ));
+ if(sort==='talk')L.sort((a,b)=>(b[0].m||tn(b[0]))-(a[0].m||tn(a[0])));
+ if(sort==='new')L.sort((a,b)=>(b[0].pub||'').localeCompare(a[0].pub||''));
+ if(sort==='abc')L.sort((a,b)=>a[0].t.localeCompare(b[0].t,'ko'));
+ $('#cnt').textContent=L.length+'점';
+ $('#grid').innerHTML=!L.length?`<p class="none">이 장르의 ${esc(typ)}는 아직 준비 중이에요.</p>`:typ!=='전체'?L.map(card).join(''):
+  TYPES.map(t=>[t,L.filter(([w])=>w.g===t)]).filter(([,l])=>l.length).map(([t,l])=>`<h3 class="gs">${t}<small>${l.length}</small></h3>`+l.map(card).join('')).join('');
  document.querySelectorAll('#grid [data-img]').forEach(fill)};
-$('#ctl').addEventListener('click',e=>{const g=e.target.closest('[data-g]'),s=e.target.closest('[data-s]');
- if(g){gen=g.dataset.g;st.set('gen',gen)}if(s){sort=s.dataset.s;st.set('sort',sort)}if(g||s)renderW()});
+$('#works').addEventListener('click',e=>{const c=e.target.closest('[data-c]'),g=e.target.closest('[data-g]'),s=e.target.closest('[data-s]');if(!c&&!g&&!s)return;
+ if(c){cat=c.dataset.c;st.set('cat',cat)}if(g){typ=g.dataset.g;st.set('typ',typ)}if(s){sort=s.dataset.s;st.set('sort',sort)}
+ renderW();const k=c?`[data-c="${cat}"]`:g?`[data-g="${typ}"]`:`[data-s="${sort}"]`;$('#works '+k)?.focus({preventScroll:true})});
 
 /* ── 해설 창 ── */
 const dlg=$('#dlg');let last=null,cur=0;
@@ -531,7 +548,7 @@ const open=i=>{cur=i;const w=W[i];if(!dlg.classList.contains('on'))last=document
  $('#dbox').innerHTML=`<button class="x" id="dx" aria-label="닫기">✕</button>
  <div class="pic"><div class="ph${w.g==='캐릭터'?' sq':''}" data-img="${i}"></div></div>
  <div class="tx"><div class="k">No.${String(i+1).padStart(2,'0')} · ${esc(w.g)}</div><h3 id="dT">${esc(w.t)}</h3>
- <dl><div><dt>작가</dt><dd>바스칼</dd></div><div><dt>분류</dt><dd>크랙 ${esc(w.g)}</dd></div>${w.pub?`<div><dt>공개일</dt><dd>${esc(w.pub.replace(/-/g,'.'))}</dd></div>`:''}</dl>
+ <dl><div><dt>작가</dt><dd>바스칼</dd></div><div><dt>분류</dt><dd>크랙 ${esc(w.g)}</dd></div>${w.c&&w.c.length?`<div><dt>장르</dt><dd>${esc(w.c.join(' / '))}</dd></div>`:''}${w.pub?`<div><dt>공개일</dt><dd>${esc(w.pub.replace(/-/g,'.'))}</dd></div>`:''}</dl>
  <p>${esc(w.d)}</p>
  ${w.url?`<a class="play big" href="${esc(w.url)}" target="_blank" rel="noopener">크랙에서 플레이하기 <span aria-hidden="true">↗</span></a>`:''}
  ${EDIT?`<div class="img-ctl"><label>이미지 넣기 (2:3)<input type="file" accept="image/*" id="fi"></label>${mem[w.t]?'<button id="rm">이미지 지우기</button>':''}</div>`:''}
