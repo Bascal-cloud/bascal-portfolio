@@ -192,7 +192,7 @@ html[data-t="L"] .gbf{color:#fff}
     <div class="who"><b>BASCAL</b><span>바스칼 · 크랙 전속 작가</span></div>
     <div class="nums">
       <div><strong id="nW">86</strong><span>WORKS</span></div>
-      <div><strong>1위</strong><span>신작 랭킹 「하필 너랑」</span></div>
+      <div><strong id="dD">D+1</strong><span id="dT0">SINCE 2026.12.07</span></div>
       <div class="vis"><strong id="vT">–</strong><span>TODAY</span></div>
       <div class="vis"><strong id="vA">–</strong><span>TOTAL</span></div>
     </div>
@@ -595,6 +595,11 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
  busy=false;btn.textContent='남기기'});
 const alertBox=m=>{let n=$('#gmsg');if(!n){n=document.createElement('p');n.id='gmsg';n.className='note';n.style.margin='10px 0 0';$('#gf').after(n)}n.textContent=m;setTimeout(()=>{n.textContent=''},4000)};
 loadG();
+
+/* ── 디데이: 크랙 시작일(2026.12.07)을 1일로 셈, 한국 시간 기준 ── */
+{const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+ $('#dD').textContent='D+'+(Math.round((Date.parse(day)-Date.parse('2026-12-07'))/864e5)+1);
+ $('#dT0').textContent=day.replace(/-/g,'.')+' · 크랙 전속';}
 
 /* ── 방문자 수 (브라우저당 하루 1번만 셈) ── */
 (async()=>{if(!live)return;try{
