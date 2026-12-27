@@ -198,23 +198,6 @@ html[data-t="L"] .gbf{color:#fff}
     </div>
   </div>
 </section>
-<section class="gb" id="guest">
-  <div class="in">
-    <div class="gh">
-      <span class="en">Guest Book</span>
-      <h2>방명록</h2>
-      <p>작품을 즐기신 이야기, 한 줄이면 충분해요.</p>
-    </div>
-    <div class="gwrap">
-      <form id="gf" class="gform">
-        <label>이름<input id="gn" maxlength="20" placeholder="이름을 남겨주세요" required></label>
-        <label>한마디<textarea id="gm" maxlength="300" rows="4" placeholder="바스칼에게 하고 싶은 말" required></textarea></label>
-        <button>남기기 <span aria-hidden="true">✦</span></button>
-      </form>
-      <div id="glist"></div>
-    </div>
-  </div>
-</section>
 
 <style>
 .works{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(5vw,18px)}
@@ -438,6 +421,23 @@ html[data-t="L"] .gb .gform button{color:#fff}
 #glist .note{grid-column:1/-1;text-align:center;color:var(--g1);border:1px dashed var(--g2);padding:28px}
 </style>
 
+<section class="gb" id="guest">
+  <div class="in">
+    <div class="gh">
+      <span class="en">Guest Book</span>
+      <h2>방명록</h2>
+      <p>작품을 즐기신 이야기, 한 줄이면 충분해요.</p>
+    </div>
+    <div class="gwrap">
+      <form id="gf" class="gform">
+        <label>이름<input id="gn" maxlength="20" placeholder="이름을 남겨주세요" required></label>
+        <label>한마디<textarea id="gm" maxlength="300" rows="4" placeholder="바스칼에게 하고 싶은 말" required></textarea></label>
+        <button>남기기 <span aria-hidden="true">✦</span></button>
+      </form>
+      <div id="glist"></div>
+    </div>
+  </div>
+</section>
 </main>
 <footer><span>© BASCAL · 바스칼</span><b>어두운 숲의 토끼</b></footer>
 
